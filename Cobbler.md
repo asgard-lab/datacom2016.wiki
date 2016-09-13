@@ -104,10 +104,38 @@ wget https://raw.githubusercontent.com/jameswthorne/default-ubuntu-sources.list/
 ```
 
 
-
 ##Configuração de uma Profile do Cobbler:
-Uma profile do cobbler faz o mapeamento de um KickStart ou de um arquivo Preseed para uma distro do cobbler.
+Uma profile do cobbler faz o mapeamento de um KickStart ou de um arquivo Preseed para uma distro do cobbler. O arquivo de Preseed utilizado nesse exemplo pode ser encontrado nesse repositório.
+Criar o arquivo **/var/lib/cobbler/kickstarts/ubuntu-server-14.04-unattended-cobbler.seed** e preencher com o conteúdo do arquivo de pressed desse repositório.
+Depois, criar uma profile do Cobbler, e associá-la ao arquivo de preseed configurado:
+```
+cobbler profile add \
+--name ubuntu-14.04.3-server-unattended \
+--distro ubuntu-14.04.3-server-x86_64 \
+--kickstart /var/lib/cobbler/kickstarts/ubuntu-server-14.04-unattended-cobbler.seed
+```
 
+#Configurar um sistema Cobbler:
+Para que a instalação seja totalmente automática sem interação com o usuário é necessário criar um sistema cobbler (cobbler system) que descreva a máquina. Para isso, é necessário ter o endereço MAC da interface na qual a máquina irá realizar o boot PXE e o nome dessa interface. É necessário determinar o nome do servidor e o endereço IP que esse servidor irá receber (que deve estar na mesma sub-rede do cobbler). Essas informações devem ser distintas para cada sistema adicionado.
+###Exemplo:
+**MAC**: 14:da:e9:c7:3b:4c  
+**Interface**: p2p1  
+**Nome**: ubuntu
+**IP**:10.1.1.101
+
+```
+cobbler system add \
+--name=ubuntu \
+--mac=14:da:e9:c7:3b:4c \
+--profile=ubuntu-14.04.5-server-unattended \
+--hostname=ubuntu \
+--interface=p2p1 \
+--ip-address=10.1.1.101 \
+--subnet=255.255.255.0 \
+--gateway=10.1.1.1 \
+--name-servers=8.8.8.8 8.8.4.4 \
+--kopts="interface=p2p1"
+```
 
 
 
