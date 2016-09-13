@@ -96,7 +96,17 @@ Por fim, desmontar do sistema a ISO do Ubuntu:
 ```
 umount /mnt
 ```
+##Substituição do sources.list
+Quando se utiliza arquivos Preseed (de pré-configuração) do próprio Cobbler, ou personalizados, o Cobbler irá reescrever o arquivo **sources.list** para baixar os pacotes vindos do servidor Cobbler. O arquivo Pressed que foi utilizado nesse exemplo referencia o arquivo sources.list definido em [[Preseed|https://raw.githubusercontent.com/jameswthorne/default-ubuntu-sources.list/master/trusty-sources.list]], que faz download dos pacotes de [[archive.ubuntu.com]] ao invés do servidor do Cobbler.
 
+```
+wget https://raw.githubusercontent.com/jameswthorne/default-ubuntu-sources.list/master/trusty-sources.list -O /var/www/html/trusty-sources.list
+```
+
+
+
+##Configuração de uma Profile do Cobbler:
+Uma profile do cobbler faz o mapeamento de um KickStart ou de um arquivo Preseed para uma distro do cobbler.
 
 
 
