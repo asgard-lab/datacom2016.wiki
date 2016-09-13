@@ -11,8 +11,8 @@ O ubuntu server 14.04 deve ser instalado na máquina de deploy. Considerando uma
 Máquina com interfaces de rede eth0 e eth1.  
 **eth0:** conexão com a internet. Endereço IP determinado pelo servidor DHCP da rede.  
 **eth1:** rede interna, a interface é configurada com um endereço IP fixo. Para isso, abrir o arquivo **/etc/network/interfaces** e editar com as configurações de sua topologia de rede, por exemplo:  
-`# This file describes the network interfaces available on your system
-# and how to activate them. For more information, see interfaces(5).
+`    # This file describes the network interfaces available on your system
+    # and how to activate them. For more information, see interfaces(5).
 
 # The loopback network interface
 auto lo
