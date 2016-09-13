@@ -6,11 +6,17 @@ Cobbler é um servidor de instalações Linux que permite rápida configuração
 As máquinas target devem ser configuradas, através da BIOS, para realizar o boot com prioridade pela rede. Cada máquina possui uma interface de BIOS distinta, mas basta verificar a seção de boot e mudar a ordem de prioridade.
 
 ## Configuração da máquina de deploy
-O ubuntu server 14.04 deve ser instalado na máquina de deploy. 
+O ubuntu server 14.04 deve ser instalado na máquina de deploy. Considerando uma máquina com pelo menos duas interfaces de rede, atribuir uma dessas interfaces à conexão com a internet e outra para a rede interna que estará conectada a uma topologia de rede na qual as máquinas target também estarão conectadas.
+###Exemplo:
+Máquina com interfaces de rede eth0 e eth1.  
+**eth0:** conexão com a internet. Endereço IP determinado pelo servidor DHCP da rede.
+**eth1:** rede interna, a interface é configurada com um endereço IP fixo. Para isso, abrir o arquivo **/etc/network/interfaces** e 
 
 ## Instalação do Cobbler na máquina de deploy
-Instalar os pacotes necessários:  
+Instalar os pacotes necessários (realizar essas operações como usuário root):  
     `apt-get install cobbler dhcp3-server`
+
+
 
 
 
