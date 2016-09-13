@@ -31,11 +31,12 @@ address 10.1.1.100
 netmask 255.255.255.0
 
 ```
-
+Nesse exemplo, a interface eth1 tem o endereço IP estático 10.1.1.100 atribuído a ela.
 
 ## Instalação do Cobbler na máquina de deploy
 Instalar os pacotes necessários (realizar essas operações como usuário root):  
     `apt-get install cobbler dhcp3-server`
+
 
 
 
