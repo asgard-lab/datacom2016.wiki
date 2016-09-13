@@ -35,8 +35,49 @@ Nesse exemplo, a interface eth1 tem o endereço IP estático 10.1.1.100 atribuí
 
 ## Instalação do Cobbler na máquina de deploy
 Instalar os pacotes necessários (realizar essas operações como usuário root):  
-    `apt-get install cobbler dhcp3-server`
-
+```
+apt-get install cobbler dhcp3-server
+```
+### Configuração do servidor DHCP
+Para que o boot das máquinas target pela rede tenha sucesso, é necessário configurar o servidor DHCP na máquina de deploy.  
+Abrir o arquivo de configuração **/etc/cobbler/settings** e editar as seguintes linhas (de acordo com a configuração de rede adotada):
+```
+manage_dhcp: 1
+restart_dhcp: 1
+next_server: 10.1.1.100
+server: 10.1.1.100
+```
+Abrir o arquivo de configuração **/etc/cobbler/modules.conf** e editar as seguintes linhas:
+```
+[dhcp]
+module = manage_isc
+```
+Abrir o arquivo de configuração **/etc/default/isc-dhcp-server** e configurar a interface de rede que o servidor DHCP irá escutar (no nosso exemplo, eth1):
+```
+INTERFACES=eth1
+```
+Abrir o arquivo **/etc/cobbler/dhcp.template** e ajustar as configurações de DHCP, alterando a rede, os intervalos de endereços IP de rede e a máscara de sub-rede para ficar equivalente a configuração adotada. No nosso exemplo, o seguinte trecho foi alterado:
+```
+subnet 192.168.236.0 netmask 255.255.255.0 {
+     option routers             192.168.236.1;
+     option domain-name-servers 8.8.8.8;
+     option subnet-mask         255.255.255.0;
+     range dynamic-bootp        192.168.236.100 192.168.236.254;
+     default-lease-time         21600;
+     max-lease-time             43200;
+     next-server                $next_server;
+```
+Para:
+```
+subnet 10.1.1.0 netmask 255.255.255.0 {
+     option routers             10.1.1.5;
+     option domain-name-servers 10.1.1.1;
+     option subnet-mask         255.255.255.0;
+     range dynamic-bootp        10.1.1.100 10.1.1.254;
+     default-lease-time         21600;
+     max-lease-time             43200;
+     next-server                $next_server;
+```
 
 
 
