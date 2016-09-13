@@ -78,6 +78,24 @@ subnet 10.1.1.0 netmask 255.255.255.0 {
      max-lease-time             43200;
      next-server                $next_server;
 ```
+## Importando os arquivos ISO para boot:
+Com as informações de DHCP configuradas, é necessário configurar o sistema que será instalado nas máquinas target. Para isso, uma distro do cobbler será criada. O Ubuntu Server 14.04.5 foi importado nesse exemplo.  
+Fazer do download da ISO do Ubuntu Server 14.04.5:
+```
+wget http://releases.ubuntu.com/14.04.5/ubuntu-14.04.5-server-amd64.iso
+```
+Montar no sistema a ISO do ubuntu:
+```
+mount -o loop ubuntu-14.04.5-server-amd64.iso /mnt
+```
+Importar a ISO do Ubuntu no cobbler para criar a distro do cobbler:
+```
+cobbler import --name=ubuntu-14.04.5-server-amd64 --path=/mnt
+```
+Por fim, desmontar do sistema a ISO do Ubuntu:
+```
+umount /mnt
+```
 
 
 
