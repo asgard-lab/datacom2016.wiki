@@ -48,7 +48,15 @@ next_server: 10.1.1.100
 server: 10.1.1.100
 ```
 
-O OpenSSL foi utilizado para gerar uma senha root criptografada para estabelecer aos sistemas durante o kickstart. A senha nesse exemplo foi ubuntu, gerando a seguinte senha criptografada:
+O OpenSSL foi utilizado para gerar uma senha root criptografada para estabelecer aos sistemas durante o kickstart. A senha nesse exemplo foi ubuntu, gerando uma senha criptografada, a partir dos comandos:
+```
+openssl passwd -1
+```
+No arquivo: **/etc/cobbler/settings**, editar o seguinte parâmetro com a senha criptografada:
+
+```
+default_password_crypted: "$1$97sljX94$AeRmWXeHwDExxPsP8xJh71"
+```
 
 
 Abrir o arquivo de configuração **/etc/cobbler/modules.conf** e editar as seguintes linhas:
@@ -141,7 +149,37 @@ cobbler system add \
 --kopts="interface=p2p1"
 ```
 
+Por fim, reiniciar e sincronizar o cobbler:
 
+```
+service cobbler restart
+cobbler sync
+```
 
+#Considerações Finais
 
+Antes de realizar qualquer operação do cobbler, é necessário verificar se o apache está funcionando.
+```
+/etc/init.d/httpd status
+```
+O erro: "httpd does not appear to be running and proxying cobbler, or SELinux is in the way", que é emitido pelo cobbler, pode ser causado pelo mal funcionamento do apache.  
 
+Uma solução para esse problema:  
+Criar o diretório:
+```
+mkdir -p /etc/apache2/conf.d/
+```
+Verificar se o comando:
+```
+grep conf.d /etc/apache2/apache2.conf
+```
+
+dá a resposta:
+```
+Include conf.d/
+```
+Se não, incluir essa linha no arquivo. Por fim, fazer um restart do serviço:
+
+```
+sudo /etc/init.d/apache2 restart
+```
