@@ -10,7 +10,7 @@ O ubuntu server 14.04 deve ser instalado na máquina de deploy.
 
 ## Instalação do Cobbler na máquina de deploy
 Instalar os pacotes necessários:  
-    apt-get install cobbler dhcp3-server
+    `apt-get install cobbler dhcp3-server`
 
 
 
