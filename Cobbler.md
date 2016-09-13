@@ -120,7 +120,7 @@ Para que a instalação seja totalmente automática sem interação com o usuár
 ###Exemplo:
 **MAC**: 14:da:e9:c7:3b:4c  
 **Interface**: p2p1  
-**Nome**: ubuntu
+**Nome**: ubuntu  
 **IP**:10.1.1.101
 
 ```
