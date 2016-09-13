@@ -183,3 +183,7 @@ Se não, incluir essa linha no arquivo. Por fim, fazer um restart do serviço:
 ```
 sudo /etc/init.d/apache2 restart
 ```
+
+#Referência
+
+Tutorial Cobbler: [[https://thornelabs.net/2015/11/26/install-and-configure-cobbler-on-ubuntu-1404.html]]
