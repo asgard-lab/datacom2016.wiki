@@ -122,8 +122,8 @@ Criar o arquivo **/var/lib/cobbler/kickstarts/ubuntu-server-14.04-unattended-cob
 Depois, criar uma profile do Cobbler, e associá-la ao arquivo de preseed configurado:
 ```
 cobbler profile add \
---name ubuntu-14.04.3-server-unattended \
---distro ubuntu-14.04.3-server-x86_64 \
+--name ubuntu-14.04.5-server-unattended \
+--distro ubuntu-14.04.5-server-x86_64 \
 --kickstart /var/lib/cobbler/kickstarts/ubuntu-server-14.04-unattended-cobbler.seed
 ```
 
@@ -160,7 +160,7 @@ cobbler sync
 
 Antes de realizar qualquer operação do cobbler, é necessário verificar se o apache está funcionando.
 ```
-/etc/init.d/httpd status
+service apache2 status
 ```
 O erro: "httpd does not appear to be running and proxying cobbler, or SELinux is in the way", que é emitido pelo cobbler, pode ser causado pelo mal funcionamento do apache.  
 
