@@ -196,6 +196,17 @@ Caso seja necessário remover uma entrada de sistema operacional no Cobbler util
 sudo cobbler system remove --name=storage_ubuntu
 ```
 
+##Problema na instalação automática através do Cobbler devido a uma configuração prévia do LVM:
+Esse problema pode ocorrer quando se tenta instalar o ubuntu para substituir uma instalação anterior do CentOS. Uma solução realizar o boot por uma sessão live e colocar o seguinte comando:
+
+```
+sudo vgdisplay
+```
+Com a informação do grupo a ser deletado, rodar o seguinte comando:
+```
+sudo vgremove <groupname>
+```
+
 #Referência
 
 Tutorial Cobbler: [[https://thornelabs.net/2015/11/26/install-and-configure-cobbler-on-ubuntu-1404.html]]
