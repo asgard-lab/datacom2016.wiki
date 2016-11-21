@@ -287,7 +287,32 @@ Com a informação do grupo a ser deletado, rodar o seguinte comando:
 sudo vgremove <groupname>
 ```
 
+#Configuração deploy como NAT
+Para garantir que os sistemas da rede interna consigam acesso a internet, é necessário garantir que a máquina deploy faça encaminhe as requisições dessas máquinas e comporte-se como um NAT.
+
+No arquivo **/etc/sysctl.conf**, descomentar a seguinte linha:
+
+```
+net.ipv4.ip_forward=1
+```
+
+Para habilitar IP masquerading, colocar os seguintes comandos no terminal:
+```
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+sudo iptables -A FORWARD -i eth1 -o eth0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+sudo iptables -A FORWARD -i eth0 -o eth1 -j ACCEPT
+```
+
+Para que a alteração em **/etc/sysctl.conf** tenha efeito, rodar o seguinte comando:
+
+```
+sudo sysctl -p /etc/sysctl.conf
+```
+
 #Referência
 
 Tutorial Cobbler: [[https://thornelabs.net/2015/11/26/install-and-configure-cobbler-on-ubuntu-1404.html]]
+
 Tutorial Cobbler - Com DNS e DHCP: [[https://hcc-docs.unl.edu/pages/viewpage.action?pageId=2851383]]
