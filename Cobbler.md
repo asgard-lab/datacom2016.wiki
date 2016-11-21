@@ -90,6 +90,41 @@ subnet 10.1.1.0 netmask 255.255.255.0 {
      max-lease-time             43200;
      next-server                $next_server;
 ```
+
+### Configuração do servidor DNS
+Assim como o servidor DHCP, editar o arquivo **/etc/cobbler/settings**, nas seguintes linhas:
+```
+manage_dns: 1
+bind_master: 10.1.1.100
+```
+O valor da variável em bind_master garantirá que todos as máquinas PXE conseguirão comunicar com o bind server (deploy) corretamente.
+No mesmo arquivo de configuração, é necessário estabelecer as variáveis **manage_forward_zones** e **manage_reverse_zones**. Em **manage_forward_zones** é necessário colocar o nome de domínio no qual os sistemas farão o boot. Em **manage_reverse_zones** colocar o lookup reverso do endereço IP da rede.
+
+Em **/etc/cobbler/settings**, por exemplo:
+Para **manage_forward_zones**:
+```
+manage_forward_zones: ['example.com']
+  
+## se existir várias zonas, vai ficar assim ##
+  
+manage_forward_zones: ['example.com', 'foo.example.com', 'bar.com']
+```
+Para **manage_reverse_zones**:
+```
+## if your network is a class C type network (192.168.1.0/24), then you enter it like so ##
+  
+manage_reverse_zones: ['192.168.1']
+  
+## if your network is a class B type network (172.168.0.0/16), then you enter it like so ##
+  
+manage_reverse_zones: ['172.168']
+ 
+## if your network is a class A type network (10.0.0.0/8), then you enter it like so #
+ 
+manage_reverse_zones: ['10']
+```
+
+
 ## Importando os arquivos ISO para boot:
 Com as informações de DHCP configuradas, é necessário configurar o sistema que será instalado nas máquinas target. Para isso, uma distro do cobbler será criada. O Ubuntu Server 14.04.5 foi importado nesse exemplo.  
 Fazer do download da ISO do Ubuntu Server 14.04.5:
