@@ -316,3 +316,5 @@ sudo sysctl -p /etc/sysctl.conf
 Tutorial Cobbler: [[https://thornelabs.net/2015/11/26/install-and-configure-cobbler-on-ubuntu-1404.html]]
 
 Tutorial Cobbler - Com DNS e DHCP: [[https://hcc-docs.unl.edu/pages/viewpage.action?pageId=2851383]]
+
+NAT: [[http://askubuntu.com/questions/590920/ubuntu-14-04-as-a-gateway-router-and-a-firewall]]
