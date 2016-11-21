@@ -84,6 +84,7 @@ Para:
 subnet 10.1.1.0 netmask 255.255.255.0 {
      option routers             10.1.1.5;
      option domain-name-servers 10.1.1.1;
+     option domain-name         "example.com";
      option subnet-mask         255.255.255.0;
      range dynamic-bootp        10.1.1.100 10.1.1.254;
      default-lease-time         21600;
@@ -100,8 +101,7 @@ bind_master: 10.1.1.100
 O valor da variável em bind_master garantirá que todos as máquinas PXE conseguirão comunicar com o bind server (deploy) corretamente.
 No mesmo arquivo de configuração, é necessário estabelecer as variáveis **manage_forward_zones** e **manage_reverse_zones**. Em **manage_forward_zones** é necessário colocar o nome de domínio no qual os sistemas farão o boot. Em **manage_reverse_zones** colocar o lookup reverso do endereço IP da rede.
 
-Em **/etc/cobbler/settings**, por exemplo:
-Para **manage_forward_zones**:
+Em **/etc/cobbler/settings**, por exemplo, para **manage_forward_zones**:
 ```
 manage_forward_zones: ['example.com']
   
@@ -111,19 +111,64 @@ manage_forward_zones: ['example.com', 'foo.example.com', 'bar.com']
 ```
 Para **manage_reverse_zones**:
 ```
-## if your network is a class C type network (192.168.1.0/24), then you enter it like so ##
+## se a rede for classe C (192.168.1.0/24), a configuração ficará da seguinte maneira ##
   
 manage_reverse_zones: ['192.168.1']
   
-## if your network is a class B type network (172.168.0.0/16), then you enter it like so ##
+## se a rede for classe B (172.168.0.0/16), a configuração ficará da seguinte maneira ##
   
 manage_reverse_zones: ['172.168']
  
-## if your network is a class A type network (10.0.0.0/8), then you enter it like so #
+## se a rede for classe A (10.0.0.0/8), a configuração ficará da seguinte maneira #
  
 manage_reverse_zones: ['10']
 ```
 
+É necessário editar o arquivo **named.template** para que a porta listen-on tenha o endereço IP interno do ambiente cobbler.
+
+```
+options {
+          ## IP address of the interface the server listens on
+          listen-on port 53 { 192.168.1.160; };
+          directory       "/var/named";
+          dump-file       "/var/named/data/cache_dump.db";
+          statistics-file "/var/named/data/named_stats.txt";
+          memstatistics-file "/var/named/data/named_mem_stats.txt";
+          allow-query     { any; };
+          recursion yes;
+         
+          ## This line sets up DNS forwarding. This is so that for all the hostnames the server can't resolve itself
+          ## it asks the configured servers to resolve it for it. After the initial query, the local server can resolve
+          ## the dns queries itself. This example uses the Google Public DNS servers, but you should use your own local DNS servers
+          forwarders { 8.8.8.8; 8.8.4.4; };
+};
+logging {
+        channel default_debug {
+                file "data/named.run";
+                severity dynamic;
+        };
+};
+#for $zone in $forward_zones
+zone "${zone}." IN{
+    type master;
+    file "$zone";
+  
+    ## Add these two lines to allow DNS querying
+    allow-update { any; };
+    notify no;
+};
+#end for
+#for $zone, $arpa in $reverse_zones
+zone "${arpa}." IN {
+    type master;
+    file "$zone";
+  
+    ## Add these two lines to allow DNS querying
+    allow-update { any; };
+    notify no;
+};
+#end for
+```
 
 ## Importando os arquivos ISO para boot:
 Com as informações de DHCP configuradas, é necessário configurar o sistema que será instalado nas máquinas target. Para isso, uma distro do cobbler será criada. O Ubuntu Server 14.04.5 foi importado nesse exemplo.  
@@ -245,3 +290,4 @@ sudo vgremove <groupname>
 #Referência
 
 Tutorial Cobbler: [[https://thornelabs.net/2015/11/26/install-and-configure-cobbler-on-ubuntu-1404.html]]
+Tutorial Cobbler - Com DNS e DHCP: [[https://hcc-docs.unl.edu/pages/viewpage.action?pageId=2851383]]
