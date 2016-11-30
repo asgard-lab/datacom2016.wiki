@@ -113,3 +113,14 @@ Através do cobbler, o Ubuntu 14.04 foi instalado nos nós target pela rede de P
 **7:** Reiniciar o servidor para ativar as mudanças e usar o novo kernel.
 
 ###Configuração das chaves SSH
+Ansible utiliza SSH para conectar o servidor de deploy aos servidores target.
+Em cada um dos servidores target é necessário copiar o conteúdo do arquivo de chave pública (localizado em /root/.ssh/id_rsa.pub) do servidor para o arquivo /root/.ssh/authorized_keys.
+
+###Configuração do storage
+O serviço de Block Storage (cinder) e os containers LXC que rodam a infraestrutura Openstack podem utilizar, opcionalmente, LVM para seu armazenamento de dados. Para isso, é necessário criar um volume group LVM no nó de storage chamado cinder-volumes.  
+Uma opção é executar esses comandos:
+```
+# pvcreate --metadatasize 2048 physical_volume_device_path
+# vgcreate cinder-volumes physical_volume_device_path
+```
+Na nossa configuração, já criamos o volume-group na instalação do sistema operacional no nó de storage. Isso é realizado no arquivo de presseed.
