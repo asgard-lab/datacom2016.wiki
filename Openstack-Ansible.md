@@ -60,29 +60,29 @@ O ambiente da testbed foi modelado com o servidor de deploy separado dos servido
 Os seguintes passos foram realizados no servidor de deploy:
 
 ###Configuração do sistema operacional:
-**1: Atualizar as listas de fonte dos pacotes:**
+**1:** Atualizar as listas de fonte dos pacotes:
 ```
 # apt-get update
 ```
-**2: Atualizar os pacotes de sistema e o kernel:**
+**2:** Atualizar os pacotes de sistema e o kernel:
 ```
 # apt-get dist-upgrade
 ```
-**3: Reiniciar o servidor**  
-**4: Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:**
+**3:** Reiniciar o servidor  
+**4:** Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:
 ```
 # apt-get install aptitude build-essential git ntp ntpdate openssh-server python-dev sudo
 ```
-**5: Configurar NTP para sincronizar com um time source adequado**
+**5:** Configurar NTP para sincronizar com um time source adequado
 
 ###Instalação dos pacotes sources e das dependências:
-**1: Clone o último release estável do repositório git do OpenStack-Ansible no diretório /opt/openstack-ansible. A versão utilizada no projeto foi a versão Newton:**
+**1:** Clone o último release estável do repositório git do OpenStack-Ansible no diretório /opt/openstack-ansible. A versão utilizada no projeto foi a versão Newton:
 
 ```
 # git clone -b stable/newton https://git.openstack.org/openstack/openstack-ansible   /opt/openstack-ansible
 ```
 
-**2: Mudar para o diretório /opt/openstack-ansible, e  rodar o script bootstrap do Ansible:**
+**2:** Mudar para o diretório /opt/openstack-ansible, e  rodar o script bootstrap do Ansible:
 
 ```
 # scripts/bootstrap-ansible.sh
@@ -92,23 +92,24 @@ Os seguintes passos foram realizados no servidor de deploy:
 Através do cobbler, o Ubuntu 14.04 foi instalado nos nós target pela rede de PXE. O arquivo de interfaces, localizado em /etc/network/interfaces foi configurado de acordo com os endereços descritos anteriormente.
 
 ###Configuração do sistema operacional:
-**1: Atualizar as listas de fonte dos pacotes:**
+**1:** Atualizar as listas de fonte dos pacotes:
 ```
 # apt-get update
 ```
-**2: Atualizar os pacotes de sistema e o kernel:**
+**2:** Atualizar os pacotes de sistema e o kernel:
 ```
 # apt-get dist-upgrade
 ```
-**3: Reiniciar o servidor**  
-**4: Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:**
+**3:** Reiniciar o servidor  
+**4:** Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:
 ```
 # apt-get install bridge-utils debootstrap ifenslave ifenslave-2.6 lsof lvm2 ntp ntpdate openssh-server sudo tcpdump vlan
 ```
-**5: Adcionar os módulos kernel apropriados ao arquivo /etc/modules para habilitar VLAN:**
+**5:** Adcionar os módulos kernel apropriados ao arquivo /etc/modules para habilitar VLAN:
 ```
 # echo '8021q' >> /etc/modules
 ```
-**6: Configurar NTP para sincronizar com um time source adequado**  
-**7: Reiniciar o servidor para ativar as mudanças e usar o novo kernel.**
+**6:** Configurar NTP para sincronizar com um time source adequado   
+**7:** Reiniciar o servidor para ativar as mudanças e usar o novo kernel.
 
+###Configuração das chaves SSH
