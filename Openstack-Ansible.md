@@ -46,7 +46,7 @@ As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada �
 **endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.131
 ```
 
-Para que o deploy ocorra corretamente é necessário que o máquina de deploy esteja na mesma rede de gerenciamento do Openstack. Esses são os endereços da máquina Deploy:
+Para que o deploy ocorra corretamente é necessário que o máquina de deploy (onde o ansible é executado) esteja na mesma rede camada 2 de gerenciamento de container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
 
 ##deploy:
 ```
@@ -68,9 +68,22 @@ Os seguintes passos foram realizados no servidor de deploy:
 ```
 # apt-get dist-upgrade
 ```
-**3: Reiniciar o servidor**
+**3: Reiniciar o servidor**  
 **4: Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:**
 ```
 # apt-get install aptitude build-essential git ntp ntpdate openssh-server python-dev sudo
 ```
 **5: Configurar NTP para sincronizar com um time source adequado**
+
+###Instalação dos pacotes sources e das dependências:
+**1: Clone o último release estável do repositório git do OpenStack-Ansible no diretório /opt/openstack-ansible. A versão utilizada no projeto foi a versão Newton:**
+
+```
+# git clone -b stable/newton https://git.openstack.org/openstack/openstack-ansible   /opt/openstack-ansible
+```
+
+**2: Mudar para o diretório /opt/openstack-ansible, e  rodar o script bootstrap do Ansible:**
+
+```
+# scripts/bootstrap-ansible.sh
+```
