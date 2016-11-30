@@ -10,5 +10,67 @@ As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada �
 ##infra1:
 ```
 **endereço IP da interface PXE-cobbler: ** 10.240.0.11 (atribuído pelo dhcp)
-**endereço IP da interface
+**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.11
+**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.11
+**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.11
 ```
+
+##infra2:
+```
+**endereço IP da interface PXE-cobbler: ** 10.240.0.12 (atribuído pelo dhcp)
+**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.12
+**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.12
+**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.12
+```
+
+##compute1:
+```
+**endereço IP da interface PXE-cobbler: ** 10.240.0.31 (atribuído pelo dhcp)
+**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.121
+**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.121
+**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.121
+```
+
+##compute2:
+```
+**endereço IP da interface PXE-cobbler: ** 10.240.0.32 (atribuído pelo dhcp)
+**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.122
+**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.122
+**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.122
+```
+
+##storage1:
+```
+**endereço IP da interface PXE-cobbler: ** 10.240.0.41 (atribuído pelo dhcp)
+**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.131
+**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.131
+```
+
+Para que o deploy ocorra corretamente é necessário que o máquina de deploy esteja na mesma rede de gerenciamento do Openstack. Esses são os endereços da máquina Deploy:
+
+##deploy:
+```
+**endereço IP da interface que serve cobbler: ** 10.240.0.1 (atribuído pelo dhcp)
+**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.1
+```
+
+
+#Preparação do servidor de deploy:
+O ambiente da testbed foi modelado com o servidor de deploy separado dos servidores destinados aos serviços Openstack. É possível configurar o servidor de deploy em um dos nós infra. O sistema operacional utilizado foi Ubuntu 14.04. É importante lembrar que esse servidor roda os serviços do cobbler, e age como uma espécie de NAT para acesso externo aos nós Openstack.
+Os seguintes passos foram realizados no servidor de deploy:
+
+###Configuração do sistema operacional:
+**1: Atualizar as listas de fonte dos pacotes:**
+```
+# apt-get update
+```
+**2: Atualizar os pacotes de sistema e o kernel:**
+```
+# apt-get dist-upgrade
+```
+**3: Reiniciar o servidor**
+**4: Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:**
+```
+# apt-get install aptitude build-essential git ntp ntpdate openssh-server python-dev sudo
+```
+**5: Configurar NTP para sincronizar com um time source adequado**
