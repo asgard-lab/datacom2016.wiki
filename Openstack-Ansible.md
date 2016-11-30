@@ -87,3 +87,28 @@ Os seguintes passos foram realizados no servidor de deploy:
 ```
 # scripts/bootstrap-ansible.sh
 ```
+
+#Preparação dos servidores target:
+Através do cobbler, o Ubuntu 14.04 foi instalado nos nós target pela rede de PXE. O arquivo de interfaces, localizado em /etc/network/interfaces foi configurado de acordo com os endereços descritos anteriormente.
+
+###Configuração do sistema operacional:
+**1: Atualizar as listas de fonte dos pacotes:**
+```
+# apt-get update
+```
+**2: Atualizar os pacotes de sistema e o kernel:**
+```
+# apt-get dist-upgrade
+```
+**3: Reiniciar o servidor**  
+**4: Instalar os pacotes de software adicionais caso eles não tenham sido instalados durante a instalação do sistema:**
+```
+# apt-get install bridge-utils debootstrap ifenslave ifenslave-2.6 lsof lvm2 ntp ntpdate openssh-server sudo tcpdump vlan
+```
+**5: Adcionar os módulos kernel apropriados ao arquivo /etc/modules para habilitar VLAN:**
+```
+# echo '8021q' >> /etc/modules
+```
+**6: Configurar NTP para sincronizar com um time source adequado**  
+**7: Reiniciar o servidor para ativar as mudanças e usar o novo kernel.**
+
