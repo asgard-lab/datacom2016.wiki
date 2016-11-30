@@ -9,49 +9,49 @@ As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada �
 
 ##infra1:
 ```
-**endereço IP da interface PXE-cobbler: ** 10.240.0.11 (atribuído pelo dhcp)
-**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.11
-**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.11
-**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.11
+endereço IP da interface PXE-cobbler: 10.240.0.11 (atribuído pelo dhcp)
+endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.11
+endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.11
+endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.11
 ```
 
 ##infra2:
 ```
-**endereço IP da interface PXE-cobbler: ** 10.240.0.12 (atribuído pelo dhcp)
-**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.12
-**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.12
-**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.12
+endereço IP da interface PXE-cobbler: 10.240.0.12 (atribuído pelo dhcp)
+endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.12
+endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.12
+endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.12
 ```
 
 ##compute1:
 ```
-**endereço IP da interface PXE-cobbler: ** 10.240.0.31 (atribuído pelo dhcp)
-**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.121
-**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.121
-**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.121
+endereço IP da interface PXE-cobbler: 10.240.0.31 (atribuído pelo dhcp)
+endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.121
+endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.121
+endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.121
 ```
 
 ##compute2:
 ```
-**endereço IP da interface PXE-cobbler: ** 10.240.0.32 (atribuído pelo dhcp)
-**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.122
-**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.122
-**endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.122
+endereço IP da interface PXE-cobbler: 10.240.0.32 (atribuído pelo dhcp)
+endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.122
+endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.122
+endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.122
 ```
 
 ##storage1:
 ```
-**endereço IP da interface PXE-cobbler: ** 10.240.0.41 (atribuído pelo dhcp)
-**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.131
-**endereço IP da interface Openstack na vlan 20 (bridge de storage): ** 172.29.244.131
+endereço IP da interface PXE-cobbler: 10.240.0.41 (atribuído pelo dhcp)
+endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.131
+endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.131
 ```
 
 Para que o deploy ocorra corretamente é necessário que o máquina de deploy (onde o ansible é executado) esteja na mesma rede camada 2 de gerenciamento de container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
 
 ##deploy:
 ```
-**endereço IP da interface que serve cobbler: ** 10.240.0.1 (atribuído pelo dhcp)
-**endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): ** 172.29.236.1
+endereço IP da interface que serve cobbler: 10.240.0.1 (atribuído pelo dhcp)
+endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.1
 ```
 
 
