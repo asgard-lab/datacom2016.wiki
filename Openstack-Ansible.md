@@ -54,6 +54,7 @@ endereço IP da interface que serve cobbler: 10.240.0.1 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.1
 ```
 
+O gráfico a seguir representa a configuração adotada:
 
 #Preparação do servidor de deploy:
 O ambiente da testbed foi modelado com o servidor de deploy separado dos servidores destinados aos serviços Openstack. É possível configurar o servidor de deploy em um dos nós infra. O sistema operacional utilizado foi Ubuntu 14.04. É importante lembrar que esse servidor roda os serviços do cobbler, e age como uma espécie de NAT para acesso externo aos nós Openstack.
