@@ -55,6 +55,7 @@ endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do conta
 ```
 
 O gráfico a seguir representa a configuração adotada:
+![Diagrama Testbed](https://github.com/asgard-lab/datacom2016/blob/master/images/Diagrama_Openstack2.png)
 
 #Preparação do servidor de deploy:
 O ambiente da testbed foi modelado com o servidor de deploy separado dos servidores destinados aos serviços Openstack. É possível configurar o servidor de deploy em um dos nós infra. O sistema operacional utilizado foi Ubuntu 14.04. É importante lembrar que esse servidor roda os serviços do cobbler, e age como uma espécie de NAT para acesso externo aos nós Openstack.
