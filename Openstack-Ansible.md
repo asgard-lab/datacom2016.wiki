@@ -1,6 +1,6 @@
 # Configuração do deploy do Openstack usando o Ansible:
 
-Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um projeto open source criado pela Rackspace para fazer o deploy de nuvens Openstack mais fácil. O processo consiste em descrever o ambiente Openstack em arquivos de configuração e então, o openstack-ansible faz o uso do Ansible para instalar os serviços do Openstack da fonte em containers LXC. Atualmente, a versão estável em uso do Openstack é a versão Newton.
+Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um projeto open source criado pela Rackspace para fazer o deploy de nuvens Openstack mais fácil. O processo consiste em descrever o ambiente Openstack em arquivos de configuração e então, o openstack-ansible, faz o uso do Ansible para instalar os serviços do Openstack da fonte em containers LXC. Atualmente, a versão estável em uso do Openstack é a versão Newton.
 
 # Configuração do ambiente:
 
@@ -46,7 +46,7 @@ endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do conta
 endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.131
 ```
 
-Para que o deploy ocorra corretamente é necessário que o máquina de deploy (onde o ansible é executado) esteja na mesma rede camada 2 de gerenciamento de container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
+Para que o deploy ocorra corretamente é necessário que a máquina de deploy (onde o ansible é executado) esteja na mesma rede camada 2 de gerenciamento de container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
 
 ##deploy:
 ```
@@ -54,7 +54,7 @@ endereço IP da interface que serve cobbler: 10.240.0.1 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.1
 ```
 
-O gráfico a seguir representa a configuração adotada:
+O diagrama a seguir representa a configuração adotada:
 ![Diagrama Testbed](https://github.com/asgard-lab/datacom2016/blob/master/images/Diagrama_Openstack2.png)
 
 #Preparação do servidor de deploy:
