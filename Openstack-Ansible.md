@@ -55,7 +55,7 @@ endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do conta
 ```
 
 O diagrama a seguir representa a configuração adotada:
-![Diagrama Testbed](https://github.com/asgard-lab/datacom2016/blob/master/images/Diagrama_Openstack2.png)
+![Diagrama Testbed](https://github.com/asgard-lab/datacom2016/blob/master/images/Diagrama_Openstack4.png)
 
 Os arquivos de interface utilizados em cada uma das máquinas encontram-se salvos no diretório Interfaces desse repositório.
 
