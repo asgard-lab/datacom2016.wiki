@@ -1,6 +1,6 @@
 # Configuração do deploy do Openstack usando o Ansible:
 
-Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um projeto open source criado pela Rackspace para fazer o deploy de nuvens Openstack mais fácil. O processo consiste em descrever o ambiente Openstack em arquivos de configuração e então, o openstack-ansible, faz o uso do Ansible para instalar os serviços do Openstack da fonte em containers LXC. Atualmente, a versão estável em uso do Openstack é a versão Newton.
+Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um projeto open source criado pela Rackspace [[https://www.rackspace.com]] para fazer o deploy de nuvens Openstack mais fácil. O processo consiste em descrever o ambiente Openstack em arquivos de configuração e então, o openstack-ansible, faz o uso do Ansible para instalar os serviços do Openstack da fonte em containers LXC. Atualmente, a versão estável em uso do Openstack é a versão Newton.
 
 # Configuração do ambiente:
 
