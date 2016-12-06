@@ -5,9 +5,9 @@ Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um proje
 Atualmente a versão estável em uso do Openstack é a versão Newton e esta é a versão que está sendo utilizada no projeto e aqui.
 
 # Configuração do ambiente:
-Foi criado um ambiente de implantação com os seguintes componentes de hardware: 6 computadores servidores e um Switch Datacom DM4100. É nesse ambiente que instalamos o Openstack utilizando o Openstack-Ansible e o processo de instalar a aplicação em um servidor de aplicações (chamado de deployment) é feito através de uma das máquinas e por isso essa máquina é chamada de deploy.
-Então existe no nosso ambiente a separação de cinco máquinas que são target (máquinas que tem o Openstack-Ansible instalado) e uma máquina separada para realizar o deploy (que tem o Cobbler e o script de Orquestração do Openstack-Ansible).
- Entre essas cinco máquinas duas são destinadas para serviços de infraestrutura do Openstack (infra1 e infra2), duas para instância de máquinas virtuais (compute1 e compute2) e uma para servir de back-end de armazenamento (storage1).
+Foi criado um ambiente de implantação com os seguintes componentes de hardware: 6 computadores servidores e um Switch Datacom DM4100 e é nesse ambiente que temos o Openstack-Ansible.
+
+O processo de instalar a aplicação em um servidor de aplicações (chamado de deployment) é feito através de uma das máquinas convenientemente chamada de deploy. Então no nosso ambiente existem cinco máquinas target e nelas instalado o Openstack-Ansible e existe uma máquina para realizar o deployment e nela temos a aplicação do Cobbler e os scripts de orquestração do Openstack-Ansible. Entre as cinco máquinas target, duas são destinadas para serviços de infraestrutura do Openstack (infra1 e infra2), duas para instância de máquinas virtuais (compute1 e compute2) e finalmente a última para servir de back-end de armazenamento (storage1).
 As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional pela rede (PXE-boot). A outra interface possui as vlans das redes necessárias para os serviços do Openstack.
 
 ##infra1:
