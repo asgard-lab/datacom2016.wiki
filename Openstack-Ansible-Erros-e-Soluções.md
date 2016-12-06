@@ -79,6 +79,98 @@ Esse erro ocorre quando a execução dos playbooks falham, normalmente no tercei
 rm /etc/apt/apt.conf.d/00apt-cacher-proxy 
 ```
 
+###Erro no PIP 
+
+```
+TASK [repo_build : Create OpenStack-Ansible requirement wheels] ****************
+task path: /etc/ansible/roles/repo_build/tasks/repo_build.yml:40
+container_name: "infra1_repo_container-f7bbaf44"
+physical_hostname: "infra1"
+Container confirmed
+container_name: "infra1_repo_container-f7bbaf44"
+physical_hostname: "infra1"
+Container confirmed
+<172.29.236.11> ESTABLISH SSH CONNECTION FOR USER: root
+<172.29.236.11> SSH: EXEC ssh -C -q -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=no -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o User=root -o ConnectTimeout=5 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ServerAliveInterval=64 -o ServerAliveCountMax=1024 -o Compression=no -o TCPKeepAlive=yes -o VerifyHostKeyDNS=no -o ForwardX11=no -o ForwardAgent=yes -T -o ControlPath=/root/.ansible/cp/ansible-ssh-%h-%p-%r 172.29.236.11 'lxc-attach --name infra1_repo_container-f7bbaf44 -- /bin/sh -c '"'"'LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8 /usr/bin/python && sleep 0'"'"''
+fatal: [infra1_repo_container-f7bbaf44]: FAILED! => {"changed": true, "cmd": "pip wheel --timeout 120 --wheel-dir /tmp/openstack-wheel-output --find-links /var/www/repo/links --find-links /tmp/openstack-wheel-output --constraint /var/www/repo/os-releases/14.0.2/requirements_constraints.txt --no-binary libvirt-python    --build /tmp/openstack-builder --log /var/log/repo/repo_builder.log --requirement /var/www/repo/os-releases/14.0.2/requirements.txt ", "delta": "0:00:04.837053", "end": "2016-11-08 16:28:48.671151", "failed": true, "invocation": {"module_args": {"_raw_params": "pip wheel --timeout 120 --wheel-dir /tmp/openstack-wheel-output --find-links /var/www/repo/links --find-links /tmp/openstack-wheel-output --constraint /var/www/repo/os-releases/14.0.2/requirements_constraints.txt --no-binary libvirt-python    --build /tmp/openstack-builder --log /var/log/repo/repo_builder.log --requirement /var/www/repo/os-releases/14.0.2/requirements.txt ", "_uses_shell": true, "chdir": null, "creates": null, "executable": null, "removes": null, "warn": true}, "module_name": "command"}, "rc": 1, "start": "2016-11-08 16:28:43.834098", "stderr": "Ignoring dnspython3: markers 'python_version == \"3.4\"' don't match your environment\nIgnoring dnspython3: markers 'python_version == \"3.5\"' don't match your environment\nIgnoring ovs: markers 'python_version == \"3.4\"' don't match your environment\nIgnoring ovs: markers 'python_version == \"3.5\"' don't match your environment\nNote: checking out '8d00a9942759e3f62038af4181bdbad69fefa7a6'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by performing another checkout.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -b with the checkout command again. Example:\n\n  git checkout -b new_branch_name\n\n  Could not find a tag or branch '8d00a9942759e3f62038af4181bdbad69fefa7a6', assuming commit.\nCommand \"python setup.py egg_info\" failed with error code 1 in /tmp/openstack-builder/calico/\nYou are using pip version 9.0.0, however version 9.0.1 is available.\nYou should consider upgrading via the 'pip install --upgrade pip' command.", "stdout": "Collecting aodh from git+file:///var/www/repo/openstackgit/aodh@8d00a9942759e3f62038af4181bdbad69fefa7a6#egg=aodh&gitname=aodh&projectgroup=aodh_all (from -c /var/www/repo/os-releases/14.0.2/requirements_constraints.txt (line 4))\n  Cloning file:///var/www/repo/openstackgit/aodh (to 8d00a9942759e3f62038af4181bdbad69fefa7a6) to /tmp/openstack-builder/aodh\nCollecting calico from git+file:///var/www/repo/openstackgit/calico@master#egg=calico&gitname=calico&projectgroup=all (from -c /var/www/repo/os-releases/14.0.2/requirements_constraints.txt (line 5))\n  Cloning file:///var/www/repo/openstackgit/calico (to master) to /tmp/openstack-builder/calico", "stdout_lines": ["Collecting aodh from git+file:///var/www/repo/openstackgit/aodh@8d00a9942759e3f62038af4181bdbad69fefa7a6#egg=aodh&gitname=aodh&projectgroup=aodh_all (from -c /var/www/repo/os-releases/14.0.2/requirements_constraints.txt (line 4))", "  Cloning file:///var/www/repo/openstackgit/aodh (to 8d00a9942759e3f62038af4181bdbad69fefa7a6) to /tmp/openstack-builder/aodh", "Collecting calico from git+file:///var/www/repo/openstackgit/calico@master#egg=calico&gitname=calico&projectgroup=all (from -c /var/www/repo/os-releases/14.0.2/requirements_constraints.txt (line 5))", "  Cloning file:///var/www/repo/openstackgit/calico (to master) to /tmp/openstack-builder/calico"], "warnings": []}
+```
+
+Esse erro de versão no PIP acontece quando na reexecução dos playbooks depois de ocorrer erro no meio da execução dos playbooks por algum outro motivo e parece estar relacionado com conflito de versões. Se a exeução do playbook lxc-container-destroy não conseguir resolver esse problema, uma possível solução é refazer o nó e reinstalar o sistema operacional.
+
+###Erro na task "Start cluster with wsrep"
+
+```
+TASK [galera_server : Start cluster with wsrep] ********************************
+task path: /etc/ansible/roles/galera_server/tasks/galera_bootstrap.yml:21
+container_name: "infra1_galera_container-dc63b2aa"
+physical_hostname: "infra1"
+Container confirmed
+container_name: "infra1_galera_container-dc63b2aa"
+physical_hostname: "infra1"
+Container confirmed
+<172.29.236.11> ESTABLISH SSH CONNECTION FOR USER: root
+<172.29.236.11> SSH: EXEC ssh -C -q -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=no -o KbdInteractiveAuthentication=no -o PreferredAuthentications=gssapi-with-mic,gssapi-keyex,hostbased,publickey -o PasswordAuthentication=no -o User=root -o ConnectTimeout=5 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ServerAliveInterval=64 -o ServerAliveCountMax=1024 -o Compression=no -o TCPKeepAlive=yes -o VerifyHostKeyDNS=no -o ForwardX11=no -o ForwardAgent=yes -T -o ControlPath=/root/.ansible/cp/ansible-ssh-%h-%p-%r 172.29.236.11 'lxc-attach --name infra1_galera_container-dc63b2aa -- /bin/sh -c '"'"'LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8 /usr/bin/python && sleep 0'"'"''
+fatal: [infra1_galera_container-dc63b2aa]: FAILED! => {"changed": false, "failed": true, "invocation": {"module_args": {"args": "--wsrep-new-cluster", "arguments": "--wsrep-new-cluster", "enabled": null, "name": "mysql", "pattern": null, "runlevel": "default", "sleep": null, "state": "restarted"}, "module_name": "service"}, "msg": " * Stopping MariaDB database server mysqld\n   ...done.\n * Starting MariaDB database server mysqld\n   ...fail!\n"}
+```
+
+Na documentação do Openstack-Ansible, existe um comando para tentar definir o nó que falhou, no qual ele executa nos containers galera um comando para verificar o status do bd mysql. O comando e a resposta nesse caso são os seguintes:
+
+```
+ansible galera_container -m shell -a "mysql \
+-h localhost -e 'show status like \"%wsrep_cluster_%\";'"
+
+Variable files: "-e @/etc/openstack_deploy/user_secrets.yml -e @/etc/openstack_deploy/user_variables.yml "
+infra1_galera_container-dc63b2aa | FAILED | rc=1 >>
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2 "No such file or directory")
+
+infra2_galera_container-03a884a6 | FAILED | rc=127 >>
+/bin/sh: 1: mysql: not found
+``` 
+
+Esse passo "Start cluster with wsrep" acontece antes de os outros nós (!= infra1) serem inicializados. Aí basicamente ele está subindo uma "base de dados vazia" no infra1, e somente depois ele replicaria essa base para o infra2. Porém como não chega a inicializar essa base vazia no infra1, ele não vai nem tentar subir o mysql no infra2. Para determinar o porque de o mysql não subir, é necessário entrar no infra1_galera_container-dc63b2aa via ssh ou via lxc-attach e inspecionar os logs do mysql.
+
+O conteúdo do log dentro do container foi o seguinte:
+```
+
+galera_server_error.log
+
+root@infra1-galera-container-dc63b2aa:/var/log/mysql_logs# cat galera_server_error.log 
+161031 12:08:48 mysqld_safe Starting mysqld daemon with databases from /var/lib/mysql
+161031 12:08:48 mysqld_safe WSREP: Running position recovery with --log_error='/var/lib/mysql/wsrep_recovery.bJ6W6P' --pid-file='/var/lib/mysql/infra1-galera-container-dc63b2aa-recover.pid'
+161031 12:08:48 [Note] /usr/sbin/mysqld (mysqld 10.0.27-MariaDB-1~trusty-wsrep) starting as process 8783 ...
+161031 12:08:56 mysqld_safe WSREP: Failed to recover position: '161031 12:08:48 [Note] InnoDB: Using mutexes to ref count buffer pool pages
+161031 12:08:48 [Note] InnoDB: The InnoDB memory heap is disabled
+161031 12:08:48 [Note] InnoDB: Mutexes and rw_locks use GCC atomic builtins
+161031 12:08:48 [Note] InnoDB: GCC builtin __atomic_thread_fence() is used for memory barrier
+161031 12:08:48 [Note] InnoDB: Compressed tables use zlib 1.2.8
+161031 12:08:48 [Note] InnoDB: Using Linux native AIO
+161031 12:08:48 [Note] InnoDB: Using CPU crc32 instructions
+161031 12:08:48 [Note] InnoDB: Initializing buffer pool, size = 4.0G
+161031 12:08:48 [Note] InnoDB: Completed initialization of buffer pool
+161031 12:08:48 [Note] InnoDB: Highest supported file format is Barracuda.
+161031 12:08:48 [Warning] InnoDB: Resizing redo log from 2*3072 to 2*65536 pages, LSN=1616747
+161031 12:08:48 [Warning] InnoDB: Starting to delete and rewrite log files.
+161031 12:08:48 [Note] InnoDB: Setting log file ./ib_logfile101 size to 1024 MB
+InnoDB: Progress in MB: 100 200 300 400 500 600 700 800 900 1000
+161031 12:08:55 [Note] InnoDB: Setting log file ./ib_logfile1 size to 1024 MB
+InnoDB: Progress in MB: 1002016-10-31 12:08:55 7f02127697c0 InnoDB: Error: Write to file ./ib_logfile1 failed at offset 189792256.
+InnoDB: 1048576 bytes should have been written, only 507904 were written.
+InnoDB: Operating system error number 28.
+InnoDB: Check that your OS and file system support files of this size.
+InnoDB: Check also that the disk is not full or a disk quota exceeded.
+InnoDB: Error number 28 means 'No space left on device'.
+InnoDB: Some operating system error numbers are described at
+InnoDB: http://dev.mysql.com/doc/refman/5.6/en/operating-system-error-codes.html
+161031 12:08:55 [ERROR] InnoDB: Cannot set log file ./ib_logfile1 to size 1024 MB
+161031 12:08:55 [ERROR] Plugin 'InnoDB' init function returned error.
+161031 12:08:55 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+161031 12:08:55 [Note] Plugin 'FEEDBACK' is disabled.
+161031 12:08:55 [ERROR] Unknown/unsupported storage engine: InnoDB
+161031 12:08:55 [ERROR] Aborting
+```
+
+Como pode-se perceber, o erro foi causado por não haver espaço suficiente no disco quando um processo tentou criar um arquivo maior para teste no banco de dados.
+
 ###Erro na task Download HATop
 
 ```
@@ -88,6 +180,8 @@ fatal: [infra3]: FAILED! => {"changed": false, "failed": true, "invocation": {"m
 changed: [infra2] => {"changed": true, "checksum_dest": null, "checksum_src": "1d4f46cc8613746e9310debf0a8632f366619710", "dest": "/var/cache/hatop-0.7.7.tar.gz", "gid": 0, "group": "root", "invocation": {"module_args": {"backup": false, "checksum": "", "content": null, "delimiter": null, "dest": "/var/cache/hatop-0.7.7.tar.gz", "directory_mode": null, "follow": false, "force": true, "force_basic_auth": false, "group": null, "headers": null, "http_agent": "ansible-httpget", "mode": null, "owner": null, "path": "/var/cache/hatop-0.7.7.tar.gz", "regexp": null, "remote_src": null, "selevel": null, "serole": null, "setype": null, "seuser": null, "sha256sum": "", "src": null, "timeout": 10, "tmp_dest": "", "url": "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/hatop/hatop-0.7.7.tar.gz", "url_password": null, "url_username": null, "use_proxy": true, "validate_certs": true}, "module_name": "get_url"}, "md5sum": "8ff17cf39529d2864dbbd6378d5aec5c", "mode": "0644", "msg": "OK (134143 bytes)", "owner": "root", "size": 134143, "src": "/tmp/tmpZeJXp5", "state": "file", "uid": 0, "url": "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/hatop/hatop-0.7.7.tar.gz"}
 changed: [infra1] => {"changed": true, "checksum_dest": null, "checksum_src": "1d4f46cc8613746e9310debf0a8632f366619710", "dest": "/var/cache/hatop-0.7.7.tar.gz", "gid": 0, "group": "root", "invocation": {"module_args": {"backup": false, "checksum": "", "content": null, "delimiter": null, "dest": "/var/cache/hatop-0.7.7.tar.gz", "directory_mode": null, "follow": false, "force": true, "force_basic_auth": false, "group": null, "headers": null, "http_agent": "ansible-httpget", "mode": null, "owner": null, "path": "/var/cache/hatop-0.7.7.tar.gz", "regexp": null, "remote_src": null, "selevel": null, "serole": null, "setype": null, "seuser": null, "sha256sum": "", "src": null, "timeout": 10, "tmp_dest": "", "url": "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/hatop/hatop-0.7.7.tar.gz", "url_password": null, "url_username": null, "use_proxy": true, "validate_certs": true}, "module_name": "get_url"}, "md5sum": "8ff17cf39529d2864dbbd6378d5aec5c", "mode": "0644", "msg": "OK (134143 bytes)", "owner": "root", "size": 134143, "src": "/tmp/tmpiWIKG6", "state": "file", "uid": 0, "url": "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/hatop/hatop-0.7.7.tar.gz"}
 ```
+
+Esse é outro erro que parece estar relacionado com informações de cache. Ele ocorreu quando se trocou o nome e a função do nó storage1 para infra3.
 
 ###[Errno 111] Connection refused - galera container
 
