@@ -5,7 +5,7 @@ Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um proje
 Atualmente a versão estável em uso do Openstack é a versão Newton e esta é a versão que está sendo utilizada no projeto e aqui.
 
 # Configuração do ambiente:
-
+Foi criado um ambiente de implantação com 6 computadores servidores e um Switch Datacom DM4100, esse ambiente é onde instalamos o Openstack utilizando o Openstack-Ansible e o processo de instalar a aplicação em um servidor de aplicações é chamado de deployment, e como ele é feito através de uma das máquinas ela é chamada de deploy.  
 Nossa testbed Openstack é formada por 5 máquinas target e uma máquina separada para realizar o deploy. Dessas 5 máquinas, duas são destinadas para serviços de infraestrutura do Openstack (infra1 e infra2), duas para instância de máquinas virtuais (compute1 e compute2) e uma para servir de back-end de armazenamento (storage1).
 As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional pela rede (PXE-boot). A outra interface possui as vlans das redes necessárias para os serviços do Openstack.
 
