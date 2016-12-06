@@ -129,6 +129,11 @@ infra2_galera_container-03a884a6 | FAILED | rc=127 >>
 
 Esse passo "Start cluster with wsrep" acontece antes de os outros nós (!= infra1) serem inicializados. Aí basicamente ele está subindo uma "base de dados vazia" no infra1, e somente depois ele replicaria essa base para o infra2. Porém como não chega a inicializar essa base vazia no infra1, ele não vai nem tentar subir o mysql no infra2. Para determinar o porque de o mysql não subir, é necessário entrar no infra1_galera_container-dc63b2aa via ssh ou via lxc-attach e inspecionar os logs do mysql.
 
+Para acessar o container:
+```
+lxc-attach -n infra1_galera_container-dc63b2aa -- sudo -i
+```
+
 O conteúdo do log dentro do container foi o seguinte:
 ```
 
@@ -169,7 +174,7 @@ InnoDB: http://dev.mysql.com/doc/refman/5.6/en/operating-system-error-codes.html
 161031 12:08:55 [ERROR] Aborting
 ```
 
-Como pode-se perceber, o erro foi causado por não haver espaço suficiente no disco quando um processo tentou criar um arquivo maior para teste no banco de dados.
+Como pode-se perceber, o erro foi causado por não haver espaço suficiente no disco quando um processo tentou criar um arquivo maior para teste no banco de dados. Para resolver esse problema é necessário liberar espaço no /root do nó em que o problema ocorre. No nosso caso, ajustamos os parâmetros de memória no arquivo pressed da instalação do sistema operacional.
 
 ###Erro na task Download HATop
 
