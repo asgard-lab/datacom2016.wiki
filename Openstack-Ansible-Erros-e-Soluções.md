@@ -82,6 +82,40 @@ rm /etc/apt/apt.conf.d/00apt-cacher-proxy
 ###Erro no PIP 
 
 ```
+TASK: [pip_install | Get Modern PIP using fallback URL] *********************** 
+changed: [infra1_repo_container-42c23dd5]
+
+TASK: [pip_install | Install PIP] ********************************************* 
+failed: [infra1_repo_container-42c23dd5] => {"attempts": 3, "changed": true, "cmd": "python /opt/get-pip.py pip==8.1.2 setuptools==28.3.0 wheel==0.29.0", "delta": "0:04:50.847955", "end": "2016-10-20 15:23:33.759426", "failed": true, "rc": 1, "start": "2016-10-20 15:18:42.911471", "warnings": []}
+stderr:   Retrying (Retry(total=4, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7f0457afa5d0>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=3, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7f0457afa750>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=2, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7f0457afa8d0>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=1, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7f0457afaa50>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=0, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7f0457afabd0>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Could not find a version that satisfies the requirement pip==8.1.2 (from versions: )
+No matching distribution found for pip==8.1.2
+stdout: Collecting pip==8.1.2
+msg: Task failed as maximum retries was encountered
+...ignoring
+```
+
+```
+TASK: [pip_install | Install PIP (fall back mode)] **************************** 
+failed: [infra1_repo_container-42c23dd5] => {"attempts": 3, "changed": true, "cmd": "python /opt/get-pip.py --isolated pip==8.1.2 setuptools==28.3.0 wheel==0.29.0", "delta": "0:04:50.817686", "end": "2016-10-20 15:43:03.668071", "failed": true, "rc": 1, "start": "2016-10-20 15:38:12.850385", "warnings": []}
+stderr:   Retrying (Retry(total=4, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7fe87a861a90>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=3, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7fe87a861c10>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=2, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7fe87a861d90>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=1, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7fe87a861f10>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Retrying (Retry(total=0, connect=None, read=None, redirect=None)) after connection broken by 'NewConnectionError('<pip._vendor.requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x7fe87a880090>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/pip/
+  Could not find a version that satisfies the requirement pip==8.1.2 (from versions: )
+No matching distribution found for pip==8.1.2
+stdout: Collecting pip==8.1.2
+msg: Task failed as maximum retries was encountered
+
+FATAL: all hosts have already failed -- aborting
+```
+
+```
 TASK [repo_build : Create OpenStack-Ansible requirement wheels] ****************
 task path: /etc/ansible/roles/repo_build/tasks/repo_build.yml:40
 container_name: "infra1_repo_container-f7bbaf44"
