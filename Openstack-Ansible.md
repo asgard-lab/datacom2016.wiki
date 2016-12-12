@@ -143,7 +143,7 @@ O ansible referencia alguns arquivos que contém diretivas de configuração man
 
 ###Configuração inicial do ambiente
 
-1. Copiar o conteúdo do diretório **/opt/openstack-ansible/etc/openstack_deploy** ao diretório **/etc/openstack_deploy **.
+1. Copiar o conteúdo do diretório **/opt/openstack-ansible/etc/openstack_deploy** ao diretório _/etc/openstack_deploy_.
 2. Mudar para o diretório **/etc/openstack_deploy**
 3. Copiar o arquivo de exemplo **openstack_user_config.yml.example** para o arquivo **/etc/openstack_deploy/openstack_user_config.yml**.
 4. Revisar o arquivo **openstack_user_config.yml** e fazer as mudanças necessárias para definir o ambiente Openstack.
