@@ -2,13 +2,14 @@
 
 Openstack-Ansible [[https://github.com/openstack/openstack-ansible]] é um projeto open source criado pela Rackspace [[https://www.rackspace.com]] para fazer o deploy de nuvens Openstack de um maneira mais fácil. O processo consiste em descrever o ambiente Openstack em arquivos de configuração e então o Openstack-Ansible faz o uso do Ansible para instalar os serviços do Openstack em containers LXC.
 
-Atualmente a versão estável em uso do Openstack é a versão Newton e esta é a versão que está sendo utilizada no projeto.
+Atualmente a versão estável em uso do Openstack é a versão Newton e esta é a versão que está sendo utilizada no projeto. O texto a seguir refere-se a uma descrição resumida dos passos para realizar o deploy do Openstack utilizando como referencia o guia de instalação disponível em: [[http://docs.openstack.org/developer/openstack-ansible/install-guide/]].
 
 # Configuração do ambiente:
-Foi criado um ambiente de implantação com os seguintes componentes de hardware: 6 computadores servidores e um Switch Datacom DM4100 e é nesse ambiente que temos o Openstack-Ansible.
+Um ambiente de teste foi criado com os seguintes componentes de hardware: 6 computadores servidores e um Switch Datacom DM4100 e é nesse ambiente que temos o Openstack-Ansible.
 
-O processo de instalar a aplicação em um servidor de aplicações (chamado de deployment) é feito através de uma das máquinas convenientemente chamada de deploy. Então no nosso ambiente existem cinco máquinas target e nelas instalado o Openstack-Ansible e existe uma máquina para realizar o deployment e nela temos a aplicação do Cobbler e os scripts de orquestração do Openstack-Ansible. Entre as cinco máquinas target, duas são destinadas para serviços de infraestrutura do Openstack (infra1 e infra2), duas para instância de máquinas virtuais (compute1 e compute2) e finalmente a última para servir de back-end de armazenamento (storage1).
-As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional pela rede (PXE-boot). A outra interface possui as vlans das redes necessárias para os serviços do Openstack.
+O processo de instalar a aplicação em um servidor de aplicações (chamado de deployment) é feito através de uma das máquinas convenientemente chamada de deploy. No nosso ambiente existem cinco máquinas target. Nelas serão instalados os serviços openstack (nova-compute, neutron, cinder, glance ...) e serviços terceiros de que o openstack necessita para garantir seu funcionamento (serviço de banco de dados, de fila de mensagens...).  
+Para isso, existe uma máquina para realizar o deployment e nela temos a aplicação do Cobbler (para gerenciamento da instalação do sistema operacional nas máquinas target - Ubuntu 14.04) e os scripts de orquestração do Openstack-Ansible. Entre as cinco máquinas target, duas são destinadas para serviços de infraestrutura do Openstack (infra1 e infra2), duas para instância de máquinas virtuais (compute1 e compute2) e uma para servir de back-end de armazenamento (storage1).
+As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional pela rede (PXE-boot). O endereço IP nessa interface das máquinas target é atribuído pelo serviço dhcp na máquina deploy gerenciado pelo cobbler. Na máquina de deploy, essa interface possui endereço fixo, que serve como gateway para as máquinas target. A outra interface possui a descrição das vlans das redes necessárias para os serviços do Openstack.
 
 ##infra1:
 ```
@@ -131,3 +132,7 @@ Uma opção é executar esses comandos:
 # vgcreate cinder-volumes physical_volume_device_path
 ```
 Na nossa configuração, já criamos o volume-group na instalação do sistema operacional no nó de storage. Isso é realizado no arquivo de presseed.
+
+#Configuração do deploy
+
+
