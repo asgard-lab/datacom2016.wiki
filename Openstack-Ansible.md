@@ -145,6 +145,19 @@ O ansible referencia alguns arquivos que contém diretivas de configuração man
 
 1. Copiar o conteúdo do diretório _/opt/openstack-ansible/etc/openstack_deploy_ ao diretório _/etc/openstack_deploy_.
 2. Mudar para o diretório _/etc/openstack_deploy_.
-3. Copiar o arquivo de exemplo _openstack_user_config.yml.example_ para o arquivo **/etc/openstack_deploy/openstack_user_config.yml**.
-4. Revisar o arquivo **openstack_user_config.yml** e fazer as mudanças necessárias para definir o ambiente Openstack.
+3. Copiar o arquivo de exemplo _openstack_user_config.yml.example_ para o arquivo _/etc/openstack_deploy/openstack_user_config.yml_.
+4. Revisar o arquivo _openstack_user_config.yml_ e fazer as mudanças necessárias para definir o ambiente Openstack.
+
+A configuração no arquivo _openstack_user_config.yml_ define quais servidores rodam os containers e os serviços instanciados pelo Openstack-Ansible. Por exemplo, servidores listados na seção **shared-infra_hosts** rodam containers para vários dos serviços compartilhados que o ambiente Openstack requer. Alguns desses serviços incluem bancos de dados, Memcached e RabbitMQ.  
+Nossa configuração segue o exemplo do ambiente de teste no link: [[http://docs.openstack.org/developer/openstack-ansible/install-guide/app-config-test.html#test-environment-config]]. Nesse exemplo, existem um nó infra, um nó compute e um nó storage. A única diferença no nosso ambiente é que possuímos um nó infra e um nó compute a mais. O único arquivo que foi necessário editar foi _openstack_user_config.yml_. Como se trata de um ambiente de teste, não foi necessário editar o arquivo _/etc/openstack_deploy/user_variables.yml_, que permite sobrescrever algumas configurações nos playbooks (como por exemplo, a definição do serviço de back-end de armazenamento), pois as configurações default do Openstack já são suficientes. Nosso arquivo de configurações está disponível nesse repositório.
+
+###Configuração das credenciais dos serviços
+É necessário configurar as credenciais para cada serviço nos arquivos _/etc/openstack_deploy/*_secrets.yml_. A opção **keystone_auth_admin_password** configura a senha de admin do tenant para a API do Openstack e o acesso por Dashboard.
+
+É recomendável usar o script pw-token-gen.py para gerar valores randômicos para as variáveis em cada arquivo que contenha credenciais do serviço:
+
+```
+# cd /opt/openstack-ansible/scripts
+# python pw-token-gen.py --file /etc/openstack_deploy/user_secrets.yml
+```
 
