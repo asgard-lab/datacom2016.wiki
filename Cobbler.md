@@ -135,7 +135,7 @@ manage_reverse_zones: ['10.240.0']
 ## Fico dessa maneira pois apesar de ser da faixa 10, estamos utilizando a máscara 255.255.255.0 equivalente a classe C
 ```
 
-É necessário editar o arquivo **named.template** para que a porta listen-on tenha o endereço IP interno do ambiente cobbler.
+É necessário editar o arquivo **/etc/cobbler/named.template** para que a porta listen-on tenha o endereço IP interno do ambiente cobbler.
 
 ```
 options {
@@ -179,6 +179,52 @@ zone "${arpa}." IN {
     notify no;
 };
 #end for
+
+
+## NO NOSSO CASO FICOU ASSIM
+
+options {
+          ## IP address of the interface the server listens on
+          listen-on port 53 { 10.240.0.1; };
+          directory       "/var/named";
+          dump-file       "/var/named/data/cache_dump.db";
+          statistics-file "/var/named/data/named_stats.txt";
+          memstatistics-file "/var/named/data/named_mem_stats.txt";
+          allow-query     { any; };
+          recursion yes;
+         
+          ## This line sets up DNS forwarding. This is so that for all the hostnames the server can't resolve itself
+          ## it asks the configured servers to resolve it for it. After the initial query, the local server can resolve
+          ## the dns queries itself. This example uses the Google Public DNS servers, but you should use your own local DNS servers
+          forwarders { 200.18.99.1; 200.133.224.5; 200.136.207.5; };
+};
+logging {
+        channel default_debug {
+                file "data/named.run";
+                severity dynamic;
+        };
+};
+
+#for $zone in $forward_zones
+zone "${zone}." {
+    type master;
+    file "/etc/bind/db.$zone";
+    allow-update { any; };
+    notify no;
+};
+
+#end for
+#for $zone, $arpa in $reverse_zones
+zone "${arpa}." {
+    type master;
+    file "/etc/bind/db.$zone";
+    allow-update { any; };
+    notify no;
+};
+
+#end for
+
+
 ```
 
 ## Importando os arquivos ISO para boot:
