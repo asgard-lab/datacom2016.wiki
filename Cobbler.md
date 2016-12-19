@@ -44,8 +44,8 @@ Abrir o arquivo de configuração **/etc/cobbler/settings** e editar as seguinte
 ```
 manage_dhcp: 1
 restart_dhcp: 1
-next_server: 10.1.1.100
-server: 10.1.1.100
+next_server: 10.240.0.1
+server: 10.240.0.1
 ```
 
 O OpenSSL foi utilizado para gerar uma senha root criptografada para estabelecer aos sistemas durante o kickstart. A senha nesse exemplo foi ubuntu, gerando uma senha criptografada, a partir dos comandos:
