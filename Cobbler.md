@@ -109,7 +109,8 @@ manage_forward_zones: ['example.com']
   
 manage_forward_zones: ['example.com', 'foo.example.com', 'bar.com']
 
-## No nosso servidor chamado deploy a configuração ficou assim
+## No nosso servidor, que tem como hostname deploy a configuração ficou assim
+
 manage_forward_zones: ['deploy']
 
 ```
@@ -127,9 +128,11 @@ manage_reverse_zones: ['172.168']
  
 manage_reverse_zones: ['10']
 
-## No nosso servidor chamado deploy a configuração ficou assim 
+## No nosso servidor a configuração ficou assim 
+
 manage_reverse_zones: ['10.240.0']
-## Pois apesar de ser da faixa 10 o IP está com máscara 255.255.255.0 equivalente a classe C
+
+## Fico dessa maneira pois apesar de ser da faixa 10, estamos utilizando a máscara 255.255.255.0 equivalente a classe C
 ```
 
 É necessário editar o arquivo **named.template** para que a porta listen-on tenha o endereço IP interno do ambiente cobbler.
