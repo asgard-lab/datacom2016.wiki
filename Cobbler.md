@@ -27,7 +27,7 @@ iface eth0 inet6 auto
 
 auto eth1
 iface eth1 inet static
-address 10.1.1.100
+address 10.240.0.1
 netmask 255.255.255.0
 
 ```
