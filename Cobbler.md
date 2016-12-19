@@ -267,23 +267,23 @@ cobbler profile add \
 #Configurar um sistema Cobbler:
 Para que a instalação seja totalmente automática sem interação com o usuário é necessário criar um sistema cobbler (cobbler system) que descreva a máquina. Para isso, é necessário ter o endereço MAC da interface na qual a máquina irá realizar o boot PXE e o nome dessa interface. É necessário determinar o nome do servidor e o endereço IP que esse servidor irá receber (que deve estar na mesma sub-rede do cobbler). Essas informações devem ser distintas para cada sistema adicionado.
 ###Exemplo:
-**MAC**: 14:da:e9:c7:3b:4c  
-**Interface**: p2p1  
+**MAC**: d0:27:88:04:c0:d6  
+**Interface**: eth0  
 **Nome**: ubuntu  
-**IP**:10.1.1.101
+**IP**:10.240.0.101
 
 ```
 cobbler system add \
 --name=ubuntu \
---mac=14:da:e9:c7:3b:4c \
+--mac=d0:27:88:04:c0:d6 \
 --profile=ubuntu-14.04.5-server-unattended \
 --hostname=ubuntu \
---interface=p2p1 \
---ip-address=10.1.1.101 \
+--interface=eth0 \
+--ip-address=10.240.0.101 \
 --subnet=255.255.255.0 \
---gateway=10.1.1.1 \
---name-servers=8.8.8.8 8.8.4.4 \
---kopts="interface=p2p1"
+--gateway=10.240.0.1 \
+--name-servers=200.18.99.1 200.133.224.5 \
+--kopts="interface=eth0"
 ```
 
 Por fim, reiniciar e sincronizar o cobbler:
