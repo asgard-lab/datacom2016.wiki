@@ -96,7 +96,7 @@ subnet 10.240.0.0 netmask 255.255.255.0 {
 Assim como o servidor DHCP, editar o arquivo **/etc/cobbler/settings**, nas seguintes linhas:
 ```
 manage_dns: 1
-bind_master: 10.1.1.100
+bind_master: 10.240.0.1
 ```
 O valor da variável em bind_master garantirá que todos as máquinas PXE conseguirão comunicar com o bind server (deploy) corretamente.
 No mesmo arquivo de configuração, é necessário estabelecer as variáveis **manage_forward_zones** e **manage_reverse_zones**. Em **manage_forward_zones** é necessário colocar o nome de domínio no qual os sistemas farão o boot. Em **manage_reverse_zones** colocar o lookup reverso do endereço IP da rede.
