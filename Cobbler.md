@@ -345,7 +345,12 @@ sudo vgremove <groupname>
 ```
 
 #Configuração deploy como NAT
-Para garantir que os sistemas da rede interna consigam acesso a internet, é necessário garantir que a máquina deploy faça encaminhe as requisições dessas máquinas e comporte-se como um NAT.
+Para garantir que os sistemas da rede interna consigam acesso a internet, é necessário garantir que a máquina deploy faça encaminhe as requisições dessas máquinas e comporte-se como um NAT. Considerando o seguinte cenário:
+
+```
+eth0 - WAN IP público 
+eth1 - LAN IP privado
+```
 
 No arquivo **/etc/sysctl.conf**, descomentar a seguinte linha:
 
