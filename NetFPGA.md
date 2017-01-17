@@ -207,3 +207,17 @@ Cujo resultado é algo parecido com isso:
 
 ###Referências:
 
+Guia NetFPGA:
+[[https://github.com/NetFPGA/netfpga/wiki/Guide]]
+
+Problema Yum:
+[[https://www.vivaolinux.com.br/topico/Duvidas-em-Geral/Erro-Fedora]]
+[[https://ask.fedoraproject.org/en/question/66994/error-cannot-retrieve-repository-metadata/]]
+
+KickStarts Fedora:
+[[https://www.howtoforge.com/how-to-create-a-kickstart-file-for-centos-fedora-redhat-rhel]]
+[[http://www.linuxdevcenter.com/pub/a/linux/2004/08/19/kickstart.html]]
+[[http://www.linuxdevcenter.com/2004/08/19/examples/sample-ks.cfg]]
+[[https://www.ibm.com/developerworks/library/l-cobbler/]]
+
+Guia de Instalação e Teste NetFPGA - Guilherme R. Bilar
