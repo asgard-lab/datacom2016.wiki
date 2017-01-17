@@ -58,7 +58,7 @@ Criar uma nova profile no cobbler que descreva a instalação do sistema fedora,
 
 ```
 cobbler profile add --name fedora --distro Fedora-14-x86_64 --kickstart=/var/lib/cobbler/kickstarts/fedora.ks
-
+```
 
 Adicionando um sistema (NetFPGA1, nesse caso) para instalação do fedora:
 
