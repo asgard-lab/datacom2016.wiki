@@ -54,7 +54,7 @@ umount /mnt
 ```
 
 
-Criar uma nova profile no cobbler que descreva a instalação do sistema fedora, e associar a essa profile o arquivo de kickstart para que a instalação seja automática.
+Criar uma nova profile no cobbler que descreva a instalação do sistema fedora, e associar a essa profile o arquivo de kickstart para que a instalação seja automática. O arquivo de kickstart usado para automatizar a instalação do fedora pode ser encontrado aqui: [[https://github.com/asgard-lab/datacom2016/blob/master/NetFPGA/preseedfinal.ks]].
 
 ```
 cobbler profile add --name fedora --distro Fedora-14-x86_64 --kickstart=/var/lib/cobbler/kickstarts/fedora.ks
@@ -83,7 +83,7 @@ cobbler system add \
 
 2) Apesar de o arquivo /etc/resolv.conf indicar que o nó interno requisita informações de DNS do nó deploy, se o teste "ping www.google.com" não funcionar, é possível que o nó interno não esteja recebendo do nó deploy as informações de servidores DNS que ele deveria repassar. Para resolver esse problema, colocar manualmente as informações de DNS no nó interno, editando o aquivo de interface que irá sobrescrever o arquivo /etc/resolv.conf. 
 
-Para isso, o arquivo **ifcfg-<nome_da_interface>**, localizado no diretório _/etc/sysconfig/network-scripts/_ deve ser editado para que o nó interno utilize servidores DNS particulares. É necessário adicionar a linha **PEERDNS=no**, que fará com que a interface ignore rotas enviadas pelo servidor DHCP. Depois é necessário no mesmo arquivo adicionar as linhas que descrevem o endereço dos servidores DHCP:
+Para isso, o arquivo **ifcfg-"nome_da_interface"**, localizado no diretório _/etc/sysconfig/network-scripts/_ deve ser editado para que o nó interno utilize servidores DNS particulares. É necessário adicionar a linha **PEERDNS=no**, que fará com que a interface ignore rotas enviadas pelo servidor DHCP. Depois é necessário no mesmo arquivo adicionar as linhas que descrevem o endereço dos servidores DHCP:
 ```
 DNS1=ip-address
 DNS2=ip-address
@@ -163,8 +163,47 @@ O ansible utiliza o serviço ssh para enviar comandos às máquinas alvo. É nec
 ssh root@10.240.0.101
 
 ```
-Tendo definido os playbooks (o pode ser encontrado aqui:), executar o seguinte comando:
+Tendo definido os playbooks (o pode ser encontrado aqui: [[https://github.com/asgard-lab/datacom2016/blob/master/NetFPGA/netfpga-install.yml]]), executar o seguinte comando:
 
 ```
 ansible-playbook <nome do arquivo playbook> -i inventory
 ```
+
+###Execução do Auto teste
+
+Para executar o auto teste, é necessário conectar as interfaces da placa NetFPGA, uma vizinha com a outra: conectar nf2c0 a nf2c1 e nf2c2 a nf2c3.
+
+Verificar se elas estão ativas, como o comando ifconfig.
+
+Se não estiverem, executar o comando **ifconfig nf2cX up**, substituindo X pelo número específico da interface [0-3].
+
+Carregar o selftest com o seguinte comando:
+
+```
+nf_download ~/netfpga/bitfiles/selftest.bit
+``` 
+
+Executar o selftest com o seguinte comando:
+
+```
+~/netfpga/projects/selftest/sw/selftest -n -c
+```
+
+Que dará como resultado algo parecido com isso:
+
+![Resultados SelfTest](https://github.com/asgard-lab/datacom2016/blob/master/images/oie_pH2Td53vZtqZ.png)
+
+Outra maneira de realizar o selftest é com o comando sem a opção "-c":
+
+```
+~/netfpga/projects/selftest/sw/selftest -n
+```
+
+Cujo resultado é algo parecido com isso:
+
+![Resultados SelfTest](https://github.com/asgard-lab/datacom2016/blob/master/images/oie_qDkmfcar6Nu2.png)
+
+
+
+###Referências:
+
