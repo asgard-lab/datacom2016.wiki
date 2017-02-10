@@ -163,3 +163,30 @@ Nesse repositório temos dois exemplos de arquivos de configuração. Um deles c
 # python pw-token-gen.py --file /etc/openstack_deploy/user_secrets.yml
 ```
 
+#Removendo um nó compute
+
+Depois de pronto o deploy, pode ser que seja necessário remover um dos nós compute. O repositório openstack-ansible-ops contém um playbook para realizar a remoção do nó compute. Para isso, realizar os seguintes passos:
+
+1 - Desabilitar todos os serviços do Openstack rodando no nó compute. Isso pode incluir os serviços nova-compute e o agente do neutron.
+
+```
+# Run these commands on the compute node to be removed
+# stop nova-compute
+# stop neutron-linuxbridge-agent
+
+```
+
+2 - Fazer o clone do repositório openstack-ansible-ops no nó deploy:
+
+```
+$ git clone https://git.openstack.org/openstack/openstack-ansible-ops \
+  /opt/openstack-ansible-ops
+```
+
+3 - Rodar o playbook ansible remove_compute_node.yml com a variável host_to_be_removed setada:
+
+```
+$ cd /opt/openstack-ansible-ops/ansible_tools/playbooks
+openstack-ansible remove_compute_node.yml \
+-e host_to_be_removed="<name-of-compute-host>"
+```
