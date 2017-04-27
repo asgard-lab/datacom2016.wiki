@@ -42,7 +42,9 @@ bundle install
 
 
 
-parte que não entendi ainda
+#PARTE QUE NÃO ENTENDI AINDA
+
+
 $ bundle --binstubs exec
 This will generate files in exec/, including vagrant. You can now specify the full path to the exec/vagrant anywhere on your operating system:
 
@@ -54,7 +56,7 @@ If you do not want to specify the full path to Vagrant (i.e. you just want to ru
 $ ln -sf /path/to/vagrant/exec/vagrant /usr/local/bin/vagrant
 When you want to switch back to the official Vagrant version, simply remove the symlink.
 
-
+#FIM DA PARTE QUE NÃO ENTENDI AINDA
 
 Se a instalação falhar pode instalar uma versão um pouco mais antiga do vagrant usando
 ```
@@ -70,23 +72,93 @@ Se suportar e se não tiver instalado é importante instalar o libvirt-kvm
 ``` 
 sudo apt-get install -y qemu-kvm libvirt-bin ubuntu-vm-builder bridge-utils
 ```
+
 Para testar se tudo deu certo use o comando
 ```
 kvm-ok 
 ```
+
 Instale o apititude
 ```
 sudo apt-get install -y aptitude
 ```
+
 Aproveite e instale o virt-manager
 ```
 sudo aptitude install -y kvm libvirt-bin ubuntu-vm-builder qemu-kvm virtinst virt-manager virt-viewer
+```
+
+Instale a biblioteca libvirt-dev
+```
+apt-get install libvirt-dev
 ```
 
 Para ensinar o vagrant a usar kvm e libvirt
 ```
 vagrant plugin install vagrant-libvirt
 ```
+
+Para fazer o vagrant conversar vms do virtualbox para o kvm use o mutate 
+```
+vagrant plugin install vagrant-mutate
+```
+
+preset passwords and a built-in “insecure” SSH ke
+As box vagrant vem com passwords pré definidios e chaves built-in “insecure” SSH key, para te-las instale um último plugin
+```
+vagrant plugin install vagrant-rekey-ssh
+```
+
+
+#Testando uma primeira VM no vagrant e KVM juntos
+Vamos agora pegar uma vagrant box do ubuntu14.04 e faze-la ser amigável com kvm. 
+```
+vagrant box add trusty64 https://vagrantcloud.com/ubuntu/boxes/trusty64/versions/14.04/providers/virtualbox.box
+```
+Converter do virtual box para kvm pelo vagrant usando mutate
+```
+vagrant mutate trusty64  libvirt
+```
+
+
+E agora um exemplo de configuração de VM usando o seu primeiro arquivo Vagrantfile
+```
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "trusty64"
+  config.vm.hostname = "ubuntu14"
+  config.vm.network :private_network, ip: "192.168.220.42"
+
+  config.vm.provider :libvirt do |libvirt|
+    libvirt.host = 'ubuntu14'
+    libvirt.username = 'root'
+    libvirt.connect_via_ssh = true
+  end
+end
+
+```
+
+
+Para iniciar o essa VM que você acabou de configurar:
+```
+vagrant up --provider=libvirt
+```
+SSH to it:
+
+vagrant ssh
+Burn it to the ground:
+
+vagrant destroy
+Oh, and by the way, do you want to start the VM locally in VirtualBox?
+
+vagrant up
+Pretty great :)
+
+[OPTIONAL] Setting libvirt as default provider
+You might grow bored of passing --provider=libvirt in the command line. If that’s the case, just add
+
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+at the top of your Vagrantfile. Good coders are lazy, after all.
 
 Agradecimentos
 http://www.lucainvernizzi.net/blog/2014/12/03/vagrant-and-libvirt-kvm-qemu-setting-up-boxes-the-easy-way/
