@@ -88,6 +88,9 @@ Para ensinar o vagrant a usar kvm e libvirt
 vagrant plugin install vagrant-libvirt
 ```
 
+Agradecimentos
+http://www.lucainvernizzi.net/blog/2014/12/03/vagrant-and-libvirt-kvm-qemu-setting-up-boxes-the-easy-way/
+
 
 ## Configuração das máquinas alvo (Target)
 As máquinas target devem ser configuradas, através da BIOS, para realizar o boot com prioridade pela rede, e as máquinas devem ter suporte a boot PXE (somente máquinas extremamente antigas não tem). Cada máquina possui uma interface de BIOS distinta, mas basta verificar a seção de boot e ordem dos dispositivos inicializáveis e mudar a ordem de prioridade.
