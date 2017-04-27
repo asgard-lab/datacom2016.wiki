@@ -1,6 +1,16 @@
-# Instalação do Cobbler no Ubuntu Server 14.04
+# Instalação do Vagrant no Ubuntu 17.04 (Zesty Zapus)
 
-Cobbler é um servidor de instalações Linux que permite rápida configuração de ambientes de instalação através da rede. Sua principal função é aglutinar e automatizar muitas tarefas associadas ao Linux para que você não precise passar por vários comandos e aplicações quando está instanciando novos sistemas operacionais, e em alguns casos, quando deseja modificar sistemas existentes. Cobbler pode ajudar com provisionamento, gerenciamento DNS e DHCP, atualizações de pacotes, gerenciamento de energia e muito mais. Mais informações em: [[http://cobbler.github.io/]].
+O Vagrant é uma ferramenta para criar dinamicamente máquinas virtuais do VirtualBox da Oracle. ele pode ser utilizado também para máquinas virtuais kvm.
+Começamos instalando em um linux instalado o ubuntu desktop
+Para descobrir a versão do seu linux use o comando:
+```
+uname -a
+```
+A saída deverá sair assim
+```
+Linux ubuntu17 4.10.0-19-generic #21-Ubuntu SMP Thu Apr 6 17:04:57 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+```
+
 
 ## Configuração das máquinas alvo (Target)
 As máquinas target devem ser configuradas, através da BIOS, para realizar o boot com prioridade pela rede, e as máquinas devem ter suporte a boot PXE (somente máquinas extremamente antigas não tem). Cada máquina possui uma interface de BIOS distinta, mas basta verificar a seção de boot e ordem dos dispositivos inicializáveis e mudar a ordem de prioridade.
