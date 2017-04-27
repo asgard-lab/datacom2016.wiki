@@ -74,7 +74,14 @@ Para testar se tudo deu certo use o comando
 ```
 kvm-ok 
 ```
-
+Instale o apititude
+```
+sudo apt-get install -y aptitude
+```
+Aproveite e instale o virt-manager
+```
+sudo aptitude install -y kvm libvirt-bin ubuntu-vm-builder qemu-kvm virtinst virt-manager virt-viewer
+```
 
 Para ensinar o vagrant a usar kvm e libvirt
 ```
