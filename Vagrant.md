@@ -16,7 +16,7 @@ Instale o git na máquina alvo
 sudo apt-get -y install git
 ```
 
-Depois disso clone o diretório do Vagrant do GitHub para um diretório na máquina alvo
+Depois disso clone o diretório do Vagrant do GitHub para um diretório local
 ```
 git clone https://github.com/mitchellh/vagrant.git
 ```
@@ -31,7 +31,7 @@ sudo apt-get install -y ruby-full
 ```
 E o ruby bundler
 ```
-apt install -y ruby-bundler
+sudo apt install -y ruby-bundler
 ``` 
 
 Agora sim, comece a instalação do vagrant a partir do comando
