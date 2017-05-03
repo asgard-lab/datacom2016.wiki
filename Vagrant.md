@@ -1,4 +1,7 @@
 # Instalação do Vagrant no Ubuntu 17.04 (Zesty Zapus)
+Esse tutorial ensina como instalar o Vagrant, o Ruby, o GCC e o ambiente de desenvolvimento em um Ubuntu server
+Todos os comandos da linha de comando foram executados como usuário normal e por isso todos tem sudo.
+
 
 O Vagrant é uma ferramenta para criar dinamicamente máquinas virtuais do VirtualBox da Oracle. ele pode ser utilizado também para máquinas virtuais kvm.
 Começamos instalando em um linux instalado o ubuntu desktop
@@ -75,35 +78,48 @@ Agora sim, comece a instalação do vagrant a partir do comando
 ```
 bundle install
 ```
+Quando acabar teste a instalação do Vagrant com o seguinte comando
+```
+cd /path/to/your/vagrant/clone/bin
+./vagrant -v
+```
+#Plugins e configurações do Vagrant
+
+Volte ao diretório do vagrant e execute o comando abaixo para gerar os arquivos em exec/
+```
+cd /path/to/your/vagrant/clone/
+ 
+bundle --binstubs exec
+```
+
+Especificando o caminho completo de exec/vagrant em qualquer lugar do seu sistema operacional
+```
+/path/to/vagrant/exec/vagrant init -m hashicorp/precise64
+```
+Para executar o comando acima tive que remover o Vagrantfile dessa pasta
+
+Para criar um link simbólico use o comando
+```
+ln -sf /path/to/vagrant/exec/vagrant /usr/local/bin/vagrant
+```
+
+No meu caso estava instalado na pasta abaixo então o comando ficou acima
+```
+sudo ln -sf /home/ubuntu/vagrant/exec/vagrant /usr/local/bin/vagrant
+``` 
 
 
-
-
-#PARTE QUE NÃO ENTENDI AINDA
-
-
-$ bundle --binstubs exec
-This will generate files in exec/, including vagrant. You can now specify the full path to the exec/vagrant anywhere on your operating system:
-
-$ /path/to/vagrant/exec/vagrant init -m hashicorp/precise64
-Note that you will receive warnings that running Vagrant like this is not supported. It's true. It's not. You should listen to those warnings.
-
-If you do not want to specify the full path to Vagrant (i.e. you just want to run vagrant), you can create a symbolic link to your exec:
-
-$ ln -sf /path/to/vagrant/exec/vagrant /usr/local/bin/vagrant
-When you want to switch back to the official Vagrant version, simply remove the symlink.
-
-#FIM DA PARTE QUE NÃO ENTENDI AINDA
-
-Se a instalação falhar pode instalar uma versão um pouco mais antiga do vagrant usando
+Se a instalação falhar talvez você queira instalar uma versão um pouco mais antiga do vagrant usando
 ```
 sudo apt-get install vagrant
 ```
 
+#Instalação do KVM
 Confira se sua CPU suporta virtualização
 ```
 egrep -c '(vmx|svm)' /proc/cpuinfo
 ```
+Qualquer resposta numérica diferente de zero significa que sim
 
 Se suportar e se não tiver instalado é importante instalar o libvirt-kvm
 ``` 
