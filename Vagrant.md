@@ -1,5 +1,6 @@
 # Instalação do Vagrant no Ubuntu 17.04 (Zesty Zapus)
-Esse tutorial ensina como instalar o Vagrant, o Ruby, o GCC e o ambiente de desenvolvimento em um Ubuntu server
+Esse tutorial ensina como instalar o Vagrant, o Ruby, o GCC e o ambiente de desenvolvimento em um Ubuntu server.
+Depois ensina a instalar o KVM, o libvirt e integrar essas soluções.
 Todos os comandos da linha de comando foram executados como usuário normal e por isso todos tem sudo.
 
 
