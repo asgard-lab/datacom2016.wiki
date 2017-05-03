@@ -161,14 +161,14 @@ Se tiver um erro de conflito de nokogiri remova a versão indesejada
 Como o recado do meu erro foi
 /usr/lib/ruby/2.3.0/rubygems/specification.rb:2287:in `raise_if_conflicts': Unable to activate vagrant-libvirt-0.0.40, because nokogiri-1.7.1 conflicts with nokogiri (~> 1.6.0) (Gem::ConflictError)
 
-Vou remover a 1.7.1 e instar a 1.6.0
+Vou remover a 1.7.1 e instalar a 1.6.0
 
 ```
 sudo gem uninstall nokogiri -v '1.7.1'
 ```
 
 ```
-sudo gem install nokogiri -v '1.7.1'
+sudo gem install nokogiri -v '1.6.0'
 ```
 
 Para fazer o vagrant conversar vms do virtualbox para o kvm use o mutate 
