@@ -144,7 +144,7 @@ sudo aptitude install -y kvm libvirt-bin ubuntu-vm-builder qemu-kvm virtinst vir
 
 Instale a biblioteca libvirt-dev
 ```
-apt-get install libvirt-dev
+sudo apt-get install -y libvirt-dev
 ```
 
 Para ensinar o vagrant a usar kvm e libvirt
