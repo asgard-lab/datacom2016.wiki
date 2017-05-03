@@ -32,9 +32,18 @@ sudo apt-get install -y ruby-full
 E o ruby bundler
 ```
 sudo apt install -y ruby-bundler
-``` 
+```
+O diretório onde está instalado aparece com o comando
+```
+which ruby
+```
+ 
+Teste a instalação do RUBY com o comando
+```
+ruby -v
+```
 
-Instale agora o GCC para Ubuntu
+Instale agora o GCC para Ubuntu (Isso instalará todo o build essentials para desenvolvedores)
 ```
 sudo apt-get update && \
 sudo apt-get install build-essential software-properties-common -y && \
