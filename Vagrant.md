@@ -155,7 +155,10 @@ Para ensinar o vagrant a usar kvm e libvirt
 ```
 vagrant plugin install vagrant-libvirt
 ```
-
+Como isso deu erro instalei pelo gem
+```
+sudo gem install vagrant-libvirt
+```
 Se tiver um erro de conflito de nokogiri remova a versão indesejada
 
 Como o recado do meu erro foi
