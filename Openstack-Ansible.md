@@ -17,7 +17,10 @@ endereço IP da interface PXE-cobbler: 10.240.0.11 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.11
 endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.11
 endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.11
+endereço IP da interface destinada ao external_lb_vip_address: 192.168.88.3
 ```
+
+Obs: Um endereço externo deve ser configurado em uma das interfaces do nó de controle. Esse endereço servirá como endpoint para as APIs do Openstack e como o endereço para acesso externo ao Dashboard Horizon. 
 
 ##compute1:
 ```
