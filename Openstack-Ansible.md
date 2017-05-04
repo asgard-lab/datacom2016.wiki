@@ -7,9 +7,9 @@ Atualmente a versão estável em uso do Openstack é a versão Newton e esta é 
 # Configuração do ambiente:
 Um ambiente de teste foi criado com os seguintes componentes de hardware: 6 computadores servidores e um Switch Datacom DM4100.
 
-O processo de instalar a aplicação em um servidor de aplicações (chamado de deployment) é feito através de uma das máquinas, chamada de deploy. No nosso ambiente existem cinco máquinas alvo (target). Nelas serão instalados os serviços openstack (nova-compute, neutron, cinder, glance ...) e serviços terceiros de que o openstack necessita para garantir seu funcionamento (serviço de banco de dados, de fila de mensagens...).  
-Para isso, existe uma máquina para realizar a instanciação e nela temos a aplicação do Cobbler (para gerenciamento da instalação do sistema operacional nas máquinas target - Ubuntu 14.04) e os scripts de orquestração do Openstack-Ansible. Entre as cinco máquinas target, duas são destinadas para serviços de infraestrutura do Openstack (infra1 e infra2), duas para instância de máquinas virtuais (compute1 e compute2) e uma para servir de back-end de armazenamento (storage1).
-As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional pela rede (PXE-boot). O endereço IP nessa interface das máquinas target é atribuído pelo serviço dhcp na máquina deploy gerenciado pelo cobbler. Na máquina de deploy, essa interface possui endereço fixo, que serve como gateway para as máquinas target. A outra interface possui a descrição das vlans das redes necessárias para os serviços do Openstack.
+Uma máquina foi configurada como servidor de instanciação (deployment). No nosso ambiente existem quatro máquinas alvo (target). Nelas serão instalados os serviços openstack (nova-compute, neutron, cinder, glance ...) e serviços terceiros de que o openstack necessita para garantir seu funcionamento (serviço de banco de dados, de fila de mensagens...). 
+Além de instalar os serviços na máquinas target, a máquina de Deploy também realiza a instalação do sistema operacional nas máquinas alvo por meio da utilização da aplicação Cobbler (Ubuntu 14.04). Os scripts de orquestração do Openstack-Ansible estão nessa máquina. Entre as quatro máquinas target, uma será destinada para serviços de infraestrutura do Openstack (infra1), em uma configuração mais simples, duas para instância de máquinas virtuais (compute1 e compute2) e uma para servir de back-end de armazenamento (storage1).
+As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional (PXE-boot). O endereço IP nessa interface das máquinas target é atribuído pelo serviço dhcp na máquina deploy gerenciado pelo cobbler. Na máquina de deploy, essa interface possui endereço fixo, que serve como gateway para as máquinas target. A outra interface possui a descrição das vlans das redes necessárias para os serviços do Openstack.
 
 ##infra1:
 ```
@@ -17,14 +17,6 @@ endereço IP da interface PXE-cobbler: 10.240.0.11 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.11
 endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.11
 endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.11
-```
-
-##infra2:
-```
-endereço IP da interface PXE-cobbler: 10.240.0.12 (atribuído pelo dhcp)
-endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.12
-endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.12
-endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.12
 ```
 
 ##compute1:
