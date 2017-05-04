@@ -42,7 +42,7 @@ endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do conta
 endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.131
 ```
 
-Para que o deploy ocorra corretamente é necessário que a máquina de deploy (onde o ansible é executado) esteja na mesma rede camada 2 de gerenciamento de container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
+Para que o deploy ocorra corretamente é necessário que a máquina de deploy (onde o ansible é executado) tenha um endereço na mesma rede camada 2 de gerenciamento dos container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
 
 ##deploy:
 ```
@@ -123,7 +123,7 @@ Uma opção é executar esses comandos:
 # pvcreate --metadatasize 2048 physical_volume_device_path
 # vgcreate cinder-volumes physical_volume_device_path
 ```
-Na nossa configuração, já criamos o volume-group na instalação do sistema operacional no nó de storage. Isso é realizado no arquivo de presseed.
+Na nossa configuração, já criamos o volume-group na instalação do sistema operacional no nó de storage. Isso é realizado no arquivo de presseed, no trecho de definição do particionamento das máquinas.
 
 #Configuração do deploy
 
