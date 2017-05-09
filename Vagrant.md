@@ -146,11 +146,12 @@ sudo apt remove virtualbox virtualbox-5.0 virtualbox-4.*
 sudo apt-get install virtualbox-5.1
 ```
 
-#Testando uma primeira VM no vagrant
+# Testando uma primeira VM no vagrant
+
 -------------------------PAREI AQUI--------------------
 
 
-#Testando uma primeira VM no vagrant e KVM juntos
+# Testando uma primeira VM no vagrant e KVM juntos
 Vamos agora pegar uma vagrant box do ubuntu14.04 e faze-la ser amigável com kvm. 
 ```
 vagrant box add trusty64 https://vagrantcloud.com/ubuntu/boxes/trusty64/versions/14.04/providers/virtualbox.box
