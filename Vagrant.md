@@ -68,7 +68,7 @@ ncurses-dev automake libtool
 
 Se a instalação falhar talvez você queira instalar uma versão um pouco mais antiga do vagrant usando
 ```
-sudo apt-get install vagrant
+sudo apt-get install -y vagrant
 ```
 
 #Instalação do KVM
