@@ -20,15 +20,6 @@ Instale o git na máquina alvo
 sudo apt-get -y install git
 ```
 
-Depois disso clone o diretório do Vagrant do GitHub para um diretório local
-```
-git clone https://github.com/mitchellh/vagrant.git
-```
-
-Depois entre no diretorio criado
-```
-cd /path/to/your/vagrant/clone
-```
 Instale também o Ruby para Ubuntu/Debian com o comando
 ```
 sudo apt-get install -y ruby-full
