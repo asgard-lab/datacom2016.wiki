@@ -11,7 +11,7 @@ Uma máquina foi configurada como servidor de instanciação (deployment). No no
 Além de instalar os serviços na máquinas target, a máquina de Deploy também realiza a instalação do sistema operacional nas máquinas alvo por meio da utilização da aplicação Cobbler (Ubuntu 14.04). Os scripts de orquestração do Openstack-Ansible estão nessa máquina. Entre as quatro máquinas target, uma será destinada para serviços de infraestrutura do Openstack (infra1), em uma configuração mais simples, duas para instância de máquinas virtuais (compute1 e compute2) e uma para servir de back-end de armazenamento (storage1).
 As máquinas possuem duas interfaces de rede. Uma das interfaces foi destinada à rede do cobbler para instalação do sistema operacional (PXE-boot). O endereço IP nessa interface das máquinas target é atribuído pelo serviço dhcp na máquina deploy gerenciado pelo cobbler. Na máquina de deploy, essa interface possui endereço fixo, que serve como gateway para as máquinas target. A outra interface possui a descrição das vlans das redes necessárias para os serviços do Openstack.
 
-##infra1:
+## infra1:
 ```
 endereço IP da interface PXE-cobbler: 10.240.0.11 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.11
@@ -22,7 +22,7 @@ endereço IP da interface destinada ao external_lb_vip_address: 192.168.88.3
 
 Obs: Um endereço externo deve ser configurado em uma das interfaces do nó de controle. Esse endereço servirá como endpoint para as APIs do Openstack e como o endereço para acesso externo ao Dashboard Horizon. 
 
-##compute1:
+## compute1:
 ```
 endereço IP da interface PXE-cobbler: 10.240.0.31 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.121
@@ -30,7 +30,7 @@ endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.1
 endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.121
 ```
 
-##compute2:
+## compute2:
 ```
 endereço IP da interface PXE-cobbler: 10.240.0.32 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.122
@@ -38,7 +38,7 @@ endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.1
 endereço IP da interface Openstack na vlan 30 (bridge de tunelamento vxlan): 172.29.240.122
 ```
 
-##storage1:
+## storage1:
 ```
 endereço IP da interface PXE-cobbler: 10.240.0.41 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.131
@@ -47,7 +47,7 @@ endereço IP da interface Openstack na vlan 20 (bridge de storage): 172.29.244.1
 
 Para que o deploy ocorra corretamente é necessário que a máquina de deploy (onde o ansible é executado) tenha um endereço na mesma rede camada 2 de gerenciamento dos container. Essa configuração reduz a taxa de falhas devido a problemas de conectividade. Esses são os endereços da máquina Deploy:
 
-##deploy:
+## deploy:
 ```
 endereço IP da interface que serve cobbler: 10.240.0.1 (atribuído pelo dhcp)
 endereço IP da interface Openstack na vlan 10 (bridge de gerenciamento do container): 172.29.236.1
@@ -58,11 +58,11 @@ O diagrama a seguir representa a configuração adotada:
 
 Os arquivos de interface utilizados em cada uma das máquinas encontram-se salvos no diretório Interfaces desse repositório.
 
-#Preparação do servidor de deploy:
+# Preparação do servidor de deploy:
 O ambiente da testbed foi modelado com o servidor deploy separado dos servidores destinados aos serviços Openstack. É possível configurar o servidor deploy em um dos nós infra, mas como no nosso ambiente o servidor deploy também é responsável por servir imagens de instalação pelo Cobbler, problemas de conflito podem ocorrer durante a execução dos playbooks, pois alguns arquivos de configuração já se encontram modificados. O sistema operacional utilizado foi Ubuntu 14.04. É importante lembrar que esse servidor roda os serviços do cobbler, e age como uma espécie de NAT para acesso externo aos nós Openstack.
 Os seguintes passos foram realizados no servidor de deploy:
 
-###Configuração do sistema operacional:
+### Configuração do sistema operacional:
 **1:** Atualizar as listas de fonte dos pacotes:
 ```
 # apt-get update
@@ -78,7 +78,7 @@ Os seguintes passos foram realizados no servidor de deploy:
 ```
 **5:** Configurar NTP para sincronizar com um time source adequado
 
-###Instalação dos pacotes sources e das dependências:
+### Instalação dos pacotes sources e das dependências:
 **1:** Clone o último release estável do repositório git do OpenStack-Ansible no diretório /opt/openstack-ansible. A versão utilizada no projeto foi a versão Newton:
 
 ```
@@ -91,10 +91,10 @@ Os seguintes passos foram realizados no servidor de deploy:
 # scripts/bootstrap-ansible.sh
 ```
 
-#Preparação dos servidores target:
+# Preparação dos servidores target:
 Através do cobbler, o Ubuntu 14.04 foi instalado nos nós target pela rede de PXE. O arquivo de interfaces, localizado em /etc/network/interfaces foi configurado de acordo com os endereços descritos anteriormente.
 
-###Configuração do sistema operacional:
+### Configuração do sistema operacional:
 **1:** Atualizar as listas de fonte dos pacotes:
 ```
 # apt-get update
@@ -115,11 +115,11 @@ Através do cobbler, o Ubuntu 14.04 foi instalado nos nós target pela rede de P
 **6:** Configurar NTP para sincronizar com um time source adequado   
 **7:** Reiniciar o servidor para ativar as mudanças e usar o novo kernel.
 
-###Configuração das chaves SSH
+### Configuração das chaves SSH
 Ansible utiliza SSH para conectar o servidor de deploy aos servidores target.
 Em cada um dos servidores target é necessário copiar o conteúdo do arquivo de chave pública (localizado em /root/.ssh/id_rsa.pub) do servidor para o arquivo /root/.ssh/authorized_keys.
 
-###Configuração do storage
+### Configuração do storage
 O serviço de Block Storage (cinder) e os containers LXC que rodam a infraestrutura Openstack podem utilizar, opcionalmente, LVM para seu armazenamento de dados. Para isso, é necessário criar um volume group LVM no nó de storage chamado cinder-volumes.  
 Uma opção é executar esses comandos:
 ```
@@ -128,7 +128,7 @@ Uma opção é executar esses comandos:
 ```
 Na nossa configuração, já criamos o volume-group na instalação do sistema operacional no nó de storage. Isso é realizado no arquivo de presseed, no trecho de definição do particionamento das máquinas.
 
-#Configuração do deploy
+# Configuração do deploy
 
 O ansible referencia alguns arquivos que contém diretivas de configuração mandatórias e opcionais. Antes de rodar os playbooks do ansible é necessário modificar esses arquivos, para definir o ambiente alvo. Algumas configurações incluem:
 * A rede do servidor target para definir as interfaces de bridges e as redes
@@ -136,7 +136,7 @@ O ansible referencia alguns arquivos que contém diretivas de configuração man
 * A relação entre rede virtual e rede física para o funcionamento do neutron
 * Senha para todos os serviços
 
-###Configuração inicial do ambiente
+### Configuração inicial do ambiente
 
 1. Copiar o conteúdo do diretório _/opt/openstack-ansible/etc/openstack_deploy_ ao diretório _/etc/openstack_deploy_.
 2. Mudar para o diretório _/etc/openstack_deploy_.
@@ -148,7 +148,7 @@ Nossa configuração segue o exemplo do ambiente de teste no link: [[http://docs
 
 Nesse repositório temos dois exemplos de arquivos de configuração. Um deles considera o ambiente descrito anteriormente. Entretanto, essa configuração não funciona muito bem, por não ter definido o endereço externo do load balancer. Outro arquivo de configuração, que descreve um ambiente mais simples, e pode ser encontrado nesse link: [[https://github.com/asgard-lab/datacom2016/blob/master/ArqConfOpenstack/openstack_user_config2.yml]], funcionou melhor. Nessa configuração, temos apenas um nó infra (representado pela máquina Dell). Como essa máquina possui três interfaces de rede, destinamos uma das interfaces para acesso externo, e recebemos um endereço por meio do dhcp nessa interface. Esse endereço foi colocado no campo da definição do endereço externo do load balancer.
 
-###Configuração das credenciais dos serviços
+### Configuração das credenciais dos serviços
 É necessário configurar as credenciais para cada serviço nos arquivos _/etc/openstack_deploy/*_secrets.yml_. A opção **keystone_auth_admin_password** configura a senha de admin do tenant para a API do Openstack e o acesso por Dashboard.
 
 É recomendável usar o script pw-token-gen.py para gerar valores randômicos para as variáveis em cada arquivo que contenha credenciais do serviço:
@@ -158,7 +158,7 @@ Nesse repositório temos dois exemplos de arquivos de configuração. Um deles c
 # python pw-token-gen.py --file /etc/openstack_deploy/user_secrets.yml
 ```
 
-#Removendo um nó compute
+# Removendo um nó compute
 
 Depois de pronto o deploy, pode ser que seja necessário remover um dos nós compute. O repositório openstack-ansible-ops contém um playbook para realizar a remoção do nó compute. Para isso, realizar os seguintes passos:
 
