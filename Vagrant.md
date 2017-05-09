@@ -71,7 +71,7 @@ Instale o vagrant com o comando
 sudo apt-get install -y vagrant
 ```
 
-#Instalação do KVM
+# Instalação do KVM
 Confira se sua CPU suporta virtualização
 ```
 egrep -c '(vmx|svm)' /proc/cpuinfo
@@ -119,7 +119,7 @@ As box vagrant vem com passwords pré definidios e chaves built-in “insecure�
 vagrant plugin install vagrant-rekey-ssh
 ```
 
-#Instalando Virtualbox
+# Instalando Virtualbox
 
 Adicione o repositório do virtualbox
 ```
@@ -143,9 +143,13 @@ sudo apt remove virtualbox virtualbox-5.0 virtualbox-4.*
 ```
 
 ```
-sudo apt-get install virtualbox-5.1
+sudo apt-get install virtualbox
 ```
 
+Confira a versão do virtalbox com o comando
+```
+
+```
 # Testando uma primeira VM no vagrant
 
 -------------------------PAREI AQUI--------------------
