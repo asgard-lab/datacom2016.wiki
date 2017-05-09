@@ -102,10 +102,7 @@ Instale a biblioteca libvirt-dev
 ```
 sudo apt-get install -y libvirt-dev
 ```
-Atualize o bundle
-```
-bundle update
-```
+
 
 Para ensinar o vagrant a usar kvm e libvirt
 ```
@@ -121,6 +118,36 @@ As box vagrant vem com passwords pré definidios e chaves built-in “insecure�
 ```
 vagrant plugin install vagrant-rekey-ssh
 ```
+
+#Instalando Virtualbox
+
+Adicione o repositório do virtualbox
+```
+sudo sh -c 'echo "deb http://download.virtualbox.org/virtualbox/debian $(lsb_release -cs) contrib" >> /etc/apt/sources.list.d/virtualbox.list'
+```
+Instale a chave do repositório usando os seguintes comandos:
+```
+wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+```
+```
+wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+```
+Rode o update do apt
+```
+sudo apt-get update -y
+```
+
+Se houver versões antigas irão conflitar logo remova-as
+```
+sudo apt remove virtualbox virtualbox-5.0 virtualbox-4.*
+```
+
+```
+sudo apt-get install virtualbox-5.1
+```
+
+#Testando uma primeira VM no vagrant
+-------------------------PAREI AQUI--------------------
 
 
 #Testando uma primeira VM no vagrant e KVM juntos
@@ -167,42 +194,6 @@ Oh, and by the way, do you want to start the VM locally in VirtualBox?
 vagrant up
 Pretty great :)
 
-[OPTIONAL] Setting libvirt as default provider
-You might grow bored of passing --provider=libvirt in the command line. If that’s the case, just add
-
-ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
-at the top of your Vagrantfile. Good coders are lazy, after all.
 
 Agradecimentos
 http://www.lucainvernizzi.net/blog/2014/12/03/vagrant-and-libvirt-kvm-qemu-setting-up-boxes-the-easy-way/
-
-
-## Configuração das máquinas alvo (Target)
-As máquinas target devem ser configuradas, através da BIOS, para realizar o boot com prioridade pela rede, e as máquinas devem ter suporte a boot PXE (somente máquinas extremamente antigas não tem). Cada máquina possui uma interface de BIOS distinta, mas basta verificar a seção de boot e ordem dos dispositivos inicializáveis e mudar a ordem de prioridade.
-
-## Configuração da máquina de deploy
-O ubuntu server 14.04 deve ser instalado na máquina de deploy. Considerando uma máquina com pelo menos duas interfaces de rede, atribuir uma dessas interfaces à conexão com a internet e outra para a rede interna que estará conectada a uma topologia de rede na qual as máquinas target também estarão conectadas.
-###Exemplo:
-Máquina com interfaces de rede eth0 e eth1.  
-**eth0:** conexão com a internet. Endereço IP determinado pelo servidor DHCP da rede.  
-**eth1:** rede interna, a interface é configurada com um endereço IP fixo. Para isso, abrir o arquivo **/etc/network/interfaces** e editar com as configurações de sua topologia de rede, por exemplo:  
-```
-# This file describes the network interfaces available on your system
-# and how to activate them. For more information, see interfaces(5).
-
-# The loopback network interface
-auto lo
-iface lo inet loopback
-
-# The primary network interface
-auto eth0
-iface eth0 inet dhcp
-# This is an autoconfigured IPv6 interface
-iface eth0 inet6 auto
-
-auto eth1
-iface eth1 inet static
-address 10.240.0.1
-netmask 255.255.255.0
-
-```
