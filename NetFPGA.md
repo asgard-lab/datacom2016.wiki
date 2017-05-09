@@ -1,4 +1,4 @@
-#Ansible para instalação do NetFPGA
+# Ansible para instalação do NetFPGA
 
 O cobbler na sua versão atual não possui suporte nativo para versões mais antigas de alguns sistemas operacionais. Os drivers do NetFPGA foram designados para a versão 14 do fedora. Para o cobbler servir sistemas fedora na versão 14, devemos adicionar a assinatura desse sistema no arquivo localizado em _/var/lib/cobbler/distro_signatures.json_.
 
@@ -77,7 +77,7 @@ cobbler system add \
 ```
 
 
-###Configurar acesso a internet:
+### Configurar acesso a internet:
 
 1) Configurar o deploy como NAT, da mesma maneira que foi feito para o openstack (Após essa etapa, o nó interno já consegue ter acesso à internet, mas ainda não consegue resolver nomes a endereços, é necessário configurar o DNS do nó interno).
 
@@ -112,7 +112,7 @@ nameserver 200.18.99.1
 nameserver 200.133.224.5
 ```
 
-##Atualizando o arquivo de configuração do Yum:
+## Atualizando o arquivo de configuração do Yum:
 
 Por ser uma versão EOL do fedora, a versão 14 não possui suporte nos repositórios oficiais. É necessário configurar o arquivo de configuração do Yum para ele buscar código de repositórios específicos.
 
@@ -131,7 +131,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$basearch
 Desse modo, os downloads não serão realizados de um repositório padrão que é mantido e atualizado, mas de um repositório que já não é mais mantido, indicado pela variável baseurl.
 
 
-###Configurando o Ansible na máquina Deploy:
+### Configurando o Ansible na máquina Deploy:
 
 A melhor maneira de instalar o ansible é a partir do código fonte do github. Nas instalações pelo repositório, mesmo adicionando um novo paa e instalando a partir dele, erros podem ocorrer. É provável que os repositórios não tenham os arquivos mais recentes e estejam desatualizados, fazendo com que alguns módulos não funcionem corretamente. Para isso, realizar os seguintes comandos:
 
@@ -169,7 +169,7 @@ Tendo definido os playbooks (o pode ser encontrado aqui: [[https://github.com/as
 ansible-playbook <nome do arquivo playbook> -i inventory
 ```
 
-###Execução do Auto teste
+### Execução do Auto teste
 
 Para executar o auto teste, é necessário conectar as interfaces da placa NetFPGA, uma vizinha com a outra: conectar nf2c0 a nf2c1 e nf2c2 a nf2c3.
 
@@ -205,7 +205,7 @@ Cujo resultado é algo parecido com isso:
 
 
 
-###Referências:
+### Referências:
 
 Guia NetFPGA:
 [[https://github.com/NetFPGA/netfpga/wiki/Guide]]
