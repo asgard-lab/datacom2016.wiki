@@ -148,7 +148,7 @@ sudo apt-get install virtualbox
 
 Confira a versão do virtalbox com o comando
 ```
-
+vboxmanage --version
 ```
 # Testando uma primeira VM no vagrant
 
