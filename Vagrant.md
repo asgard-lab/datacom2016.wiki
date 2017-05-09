@@ -63,43 +63,8 @@ Instale mais algumas dependências que não são automáticas
 ```
 sudo apt-get install -y build-essential bison openssl libreadline6 libreadline6-dev curl \
 git-core zlib1g zlib1g-dev libssl-dev libyaml-dev libxml2-dev autoconf libc6-dev \
-ncurses-dev automake libtool\
+ncurses-dev automake libtool
 ```
-
-Agora sim, comece a instalação do vagrant a partir do comando
-```
-bundle install
-```
-Quando acabar teste a instalação do Vagrant com o seguinte comando
-```
-cd /path/to/your/vagrant/clone/bin
-./vagrant -v
-```
-#Plugins e configurações do Vagrant
-
-Volte ao diretório do vagrant e execute o comando abaixo para gerar os arquivos em exec/
-```
-cd /path/to/your/vagrant/clone/
- 
-bundle --binstubs exec
-```
-
-Especificando o caminho completo de exec/vagrant em qualquer lugar do seu sistema operacional
-```
-/path/to/vagrant/exec/vagrant init -m hashicorp/precise64
-```
-Para executar o comando acima tive que remover o Vagrantfile dessa pasta
-
-Para criar um link simbólico use o comando
-```
-ln -sf /path/to/vagrant/exec/vagrant /usr/local/bin/vagrant
-```
-
-No meu caso estava instalado na pasta abaixo então o comando ficou acima
-```
-sudo ln -sf /home/ubuntu/vagrant/exec/vagrant /usr/local/bin/vagrant
-``` 
-
 
 Se a instalação falhar talvez você queira instalar uma versão um pouco mais antiga do vagrant usando
 ```
