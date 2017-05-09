@@ -66,7 +66,7 @@ git-core zlib1g zlib1g-dev libssl-dev libyaml-dev libxml2-dev autoconf libc6-dev
 ncurses-dev automake libtool
 ```
 
-Se a instalação falhar talvez você queira instalar uma versão um pouco mais antiga do vagrant usando
+Instale o vagrant com o comando
 ```
 sudo apt-get install -y vagrant
 ```
