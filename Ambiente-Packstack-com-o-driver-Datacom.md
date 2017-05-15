@@ -15,7 +15,7 @@ Esses primeiros passos são realizados como root.
 ```
 su -
 ```
-Editar um dos arquivos de interface (de preferência, uma interface que tenha saída para a internet), indicando um endereço fixo para essa interface. No nosso ambiente de demonstração, uma das interfaces foi conectada via cabo ethernet ao mikrotic do Asgard, e ele foi configurado para servir ao endereço mac dessa interface um endereço IP fixo. O endereço foi definido como 192.168.88.50 para demonstração.
+Editar um dos arquivos de interface (de preferência, uma interface que tenha saída para a internet), indicando um endereço fixo para essa interface. No nosso ambiente de demonstração, uma das interfaces foi conectada via cabo ethernet ao mikrotic do Asgard, e ele foi configurado para servir ao endereço mac dessa interface um endereço IP fixo. O endereço foi definido como 192.168.88.15 para demonstração.
 
 No CentOS, os arquivos de interface se encontram dentro do diretório localizado no caminho **/etc/sysconfig/network-scripts/** e seguem o padrão de nome ifcfg-\<nome-da-interface\>.
 
@@ -177,6 +177,46 @@ Para verificar, basta rodar o comando **ovs-vsctl show** e uma resposta similar 
     ovs_version: "2.5.0"
 ```
 
+É necessário associar a bridge br-ex a uma interface. Na nossa demonstração, a interface enp15s0 foi utilizada para esse fim.
+
+Editar o arquivo de interface indicando que a br-ex está ligada a essa interface. O conteúdo do arquivo de configuração da interface (lembrando que essa é uma interface separada da interface configurada anteriormente) deve se parecer com:
+
+```
+TYPE=Ethernet
+BOOTPROTO=none
+NAME=enp15s0
+UUID=2d9dd14b-f8d4-4143-8309-7e84311272a8
+DEVICE=enp15s0
+ONBOOT=yes
+OVS_BRIDGE=br-ex
+DEVICETYPE=ovs
+HWADDR="00:25:90:72:78:3b"
+TYPE=OVSPort
+```
+
+Criar um arquivo de configuração no diretório de scripts de configuração de interface descrevendo a bridge br-ex:
+
+```
+cd /etc/sysconfig/network-scripts/
+touch ifcfg-br-ex
+nano ifcfg-br-ex
+```
+
+O conteúdo desse arquivo é o seguinte:
+
+```
+DEVICE=br-ex
+DEVICETYPE=ovs
+TYPE=OVSBridge
+BOOTPROTO=none
+
+```
+
+Adicionar o ligamento entre a bridge e a interface:
+
+```
+ovs-vsctl add-port br-ex enp15s0
+```
 
 
 
