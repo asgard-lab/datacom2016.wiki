@@ -283,9 +283,48 @@ No openvswitch_agent.ini
 bridge_mappings = physnet-ex:br-ex
 ```
 
-Portando o Driver Datacom:
+## Portando o Driver Datacom:
 
 Os passos seguintes mostram como portar o driver datacom dentro do ambiente packstack, considerando que a imagem do switch datacom já se encontra virtualizada no ambiente e que seja possível conectar a interface de gerência dentro do servidor.
+
+Instalação dos pacotes necessários:
+
+```
+sudo yum install python-pip -y
+sudo yum install python-wheel -y
+
+sudo pip install --upgrade requests
+sudo pip install requests_toolbelt
+sudo pip install oslo.serialization
+```
+
+Alguns arquivos de configuração devem ser modificados para poder portar o driver. Dependendo da versão do Openstack que foi instalada pelo packstack, o caminho da localização dos arquivos pode ser diferente. Uma dica é procurar por esses arquivos pelo comando find. 
+
+Depois de instalado o packstack, deve-se informar ao packstack que existirá uma opção de driver datacom. Dentro do diretório site-packages, do python 2.7, existe um arquivo chamado neutron_350.py. É necessário editar esse arquivo e na OPTION_LIST dentro opção **os-neutron-ml2-mechanism-drivers** adicionar a opção datacom.
+
+```
+nano /usr/lib/python2.7/site-packages/packstack/plugins/neutron_350.py
+```
+
+Exemplo de como ficará após a edição:
+
+```
+            {"CMD_OPTION": "os-neutron-ml2-mechanism-drivers",
+             "CONF_NAME": "CONFIG_NEUTRON_ML2_MECHANISM_DRIVERS",
+             "PROMPT": ("Enter a comma separated ordered list of networking "
+                        "mechanism driver entrypoints"),
+             "OPTION_LIST": ["logger", "test", "linuxbridge", "openvswitch",
+                             "hyperv", "ncs", "arista", "cisco_nexus",
+                             "mlnx", "l2population", "sriovnicswitch", **"datacom"**],
+             "VALIDATORS": [validators.validate_multi_options],
+             "DEFAULT_VALUE": "openvswitch",
+             "MASK_INPUT": False,
+             "LOOSE_VALIDATION": False,
+             "USE_DEFAULT": False,
+             "NEED_CONFIRM": False,
+             "CONDITION": False},
+
+```
 
 
 
