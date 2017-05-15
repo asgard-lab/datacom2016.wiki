@@ -18,3 +18,93 @@ su -
 Editar um dos arquivos de interface (de preferência, uma interface que tenha saída para a internet), indicando um endereço fixo para essa interface. No nosso ambiente de demonstração, uma das interfaces foi conectada via cabo ethernet ao mikrotic do Asgard, e ele foi configurado para servir ao endereço mac dessa interface um endereço IP fixo. O endereço foi definido como 192.168.88.50 para demonstração.
 
 No CentOS, os arquivos de interface se encontram dentro do diretório localizado no caminho **/etc/sysconfig/network-scripts/** e seguem o padrão de nome ifcfg-\<nome-da-interface\>.
+
+```
+nano /etc/sysconfig/network-scripts/ifcfg-enp15s0
+```
+
+Conteúdo preenchido nesse arquivo:
+
+```
+TYPE=Ethernet
+BOOTPROTO=static
+DEFROUTE=yes
+PEERDNS=no
+PEERROUTES=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+IPV6_FAILURE_FATAL=no
+IPV6_ADDR_GEN_MODE=stable-privacy
+NAME=enp13s0
+UUID=db216ad3-d10b-4d80-ad4e-976b9dfe028c
+DEVICE=enp13s0
+ONBOOT=yes
+NM_CONTROLLED="no"
+HWADDR=00:25:90:72:78:3a
+IPADDR=192.168.88.50
+NETMASK=255.255.255.0
+DNS1=192.168.88.1
+```
+
+Editar o arquivo **/etc/sysconfig/network**. Esse arquivo é utilizado para especificar informações relativas à configuração de rede desejada.
+
+```
+NETWORKING=yes        #Indica que Networking deve ser configurado
+GATEWAY=192.168.88.1  #Endereço do gateway
+HOSTNAME=packstack    #FQDN do servidor
+```
+
+Trocando e configurando o hostname (caso necessário):
+
+```
+#Troca o nome do hostname
+hostnamectl set-hostname packstack
+
+#Confere a troca do hostname
+hostnamectl status
+```
+Desabilitando alguns serviços:
+
+```
+systemctl disable firewalld
+systemctl stop firewalld
+systemctl disable NetworkManager
+systemctl stop NetworkManager
+systemctl enable network
+systemctl start network
+```
+Para evitar problemas de permissão enquanto o packstack estiver rodando, é recomendável desabilitar o SELinux no servidor.
+Desabilitando o SELinux e verificando a sua configuração:
+
+```
+setenforce 0 ; sed -i 's/=enforcing/=disabled/g' /etc/sysconfig/selinux
+getenforce           #(A resposta esperada é Permissive)
+```
+
+Verificar se as configurações de DNS estão corretas. No arquivo **/etc/resolv.conf** deve estar listado o endereço do servidor DNS. Se não estiver, adicionar essa informação ao arquivo.
+
+```
+nameserver 192.168.88.1
+```
+
+Editar o arquivo **/etc/environment** com o conteúdo:
+
+```
+LANG=en_US.utf-8
+LC_ALL=en_US.utf-8
+```
+
+Garantindo que o usuário packstack (que é o usuário criado nesse servidor) esteja listado no arquivo de sudoers:
+
+```
+echo "packstack ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+```
+
+## Rodando o utilitário Packstack e configuração da rede
+
+Os comandos a seguir foram realizados como 
+
