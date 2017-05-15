@@ -360,8 +360,61 @@ git clone https://github.com/asgard-lab/driver /usr/lib/python2.7/site-packages/
 
 ```
 
+Dois arquivos devem ser copiados para diretórios específicos. O arquivo de criação e remoção das tabelas do driver datacom (datacom_init_opt.py) e o arquivo de configuração do plugin ml2 que descreve o ambiente (ml2_conf_datacom.ini). Para facilitar, esses arquivos encontram-se no diretório raiz do repositório do driver.
 
+```
+cp /usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom/datacom_init_ops.py /usr/lib/python2.7/site-packages/neutron/db/migration/alembic_migrations/
+cp /usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom/ml2_conf_datacom.ini /etc/neutron/plugins/ml2/
+```
 
+Agora, é necessário ajustar o banco de dados do neutron para que ele comporte as tabelas do driver datacom. Para isso, é utilizado o _wrapper_ do neutron **neutron-db-manage**, que utiliza a biblioteca Alembic para gerenciar a migração. Primeiramente, é necessário gerar o arquivo de configuração do banco de dados:
+
+```
+neutron-db-manage --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini revision -m "datacom"
+```
+
+Os arquivos **/etc/neutron/neutron.conf** e **/etc/neutron/plugins/ml2/ml2_conf.ini** armazenam as opções de configuração que são necessárias para o comando, como por exemplo a string de conexão ao banco de dados que está presente no primeiro arquivo.
+
+Esse comando gera dois arquivos de saída, pois atualmente, as migrações são divididas em 2 branches: um contract e um expand. No expand, são colocadas operações como a criação de tabelas, no contract, são colocadas operações como a destruição das tabelas. As operações são colocadas dentro da função upgrade.
+
+Observar na animação que o código relativo à criação das tabelas é colocado no arquivo que foi gerado (cujo nome é da forma ID "_datacom") dentro do método upgrade desse arquivo, no branch expand. Nessa nova abordagem, o método downgrade não existe mais. Desse modo, o código relativo à remoção das tabelas foi colocado no arquivo que foi gerado dentro do branch contract, no método upgrade desse arquivo.
+
+Após cada uma das edições, rodar o seguinte comando:
+
+```
+neutron-db-manage --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head
+```
+
+O último arquivo a ser modificado é neutron-server.service, para a chamada do driver funcionar.
+
+```
+sudo nano /usr/lib/systemd/system/neutron-server.service 
+```
+
+Na linha ExecStart, adicionar o seguinte:
+
+```
+--config-file /etc/neutron/plugins/ml2/ml2_conf_datacom.ini
+```
+
+Exemplo de como ficará após a edição:
+```
+ExecStart=/usr/bin/python /usr/bin/neutron-server  --config-file /usr/share/neutron/neutron-dist.conf --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugin.ini  --config-file /etc/neutron/plugins/ml2/ml2_conf_datacom.ini --log-file /var/log/neutron/server.log
+```
+
+Atualizar o serviço que utiliza esse arquivo:
+
+```
+systemctl daemon-reload
+```
+
+Por fim, rodar novamente o comando packstack, indicando o novo ml2_mechanism_driver datacom no comando:
+
+```
+packstack --allinone --os-ceilometer-install=n --default-password=stack --os-neutron-ml2-mechanism-drivers=openvswitch,datacom
+```
+
+Configurar a rede como vlan (como foi feito anteriormente), caso os valores tenham sido alterados.
 
 
 
