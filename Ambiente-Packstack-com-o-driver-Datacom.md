@@ -326,6 +326,41 @@ Exemplo de como ficará após a edição:
 
 ```
 
+Editar também o arquivo entry_points, no caminho **/usr/lib/python2.7/site-packages/neutron-9.2.0-py2.7.egg-info/** (lembrando que dependendo da versão, o caminho pode ser diferente).
+
+```
+nano /usr/lib/python2.7/site-packages/neutron-9.2.0-py2.7.egg-info/entry_points.txt
+```
+
+Dentro da seção **[neutron.ml2.mechanism_drivers]**, adicionar a seguinte linha:
+
+```
+datacom = neutron.plugins.ml2.drivers.datacom.mech_datacom:DatacomDriver
+```
+
+Exemplo de como ficará após a edição:
+```
+[neutron.ml2.mechanism_drivers]
+fake_agent = neutron.tests.unit.plugins.ml2.drivers.mech_fake_agent:FakeAgentMechanismDriver
+l2population = neutron.plugins.ml2.drivers.l2pop.mech_driver:L2populationMechanismDriver
+linuxbridge = neutron.plugins.ml2.drivers.linuxbridge.mech_driver.mech_linuxbridge:LinuxbridgeMechanismDriver
+logger = neutron.tests.unit.plugins.ml2.drivers.mechanism_logger:LoggerMechanismDriver
+macvtap = neutron.plugins.ml2.drivers.macvtap.mech_driver.mech_macvtap:MacvtapMechanismDriver
+openvswitch = neutron.plugins.ml2.drivers.openvswitch.mech_driver.mech_openvswitch:OpenvswitchMechanismDriver
+sriovnicswitch = neutron.plugins.ml2.drivers.mech_sriov.mech_driver.mech_driver:SriovNicSwitchMechanismDriver
+test = neutron.tests.unit.plugins.ml2.drivers.mechanism_test:TestMechanismDriver
+datacom = neutron.plugins.ml2.drivers.datacom.mech_datacom:DatacomDriver
+
+```
+
+Depois dessas edições, o código do driver deve ser colocado dentro do diretório de drivers. No nosso ambiente, esse diretório era **/usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom** (O diretório datacom foi criado nesse caminho).
+
+```
+git clone https://github.com/asgard-lab/driver /usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom
+
+```
+
+
 
 
 
