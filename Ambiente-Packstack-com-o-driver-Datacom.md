@@ -315,7 +315,7 @@ Exemplo de como ficará após a edição:
                         "mechanism driver entrypoints"),
              "OPTION_LIST": ["logger", "test", "linuxbridge", "openvswitch",
                              "hyperv", "ncs", "arista", "cisco_nexus",
-                             "mlnx", "l2population", "sriovnicswitch", **"datacom"**],
+                             "mlnx", "l2population", "sriovnicswitch", "datacom"],
              "VALIDATORS": [validators.validate_multi_options],
              "DEFAULT_VALUE": "openvswitch",
              "MASK_INPUT": False,
