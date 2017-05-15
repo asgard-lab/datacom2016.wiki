@@ -106,5 +106,79 @@ echo "packstack ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 ## Rodando o utilitário Packstack e configuração da rede
 
-Os comandos a seguir foram realizados como 
+Os comandos a seguir foram realizados como usuário comum, no caso, com poderes de privilégio do usuário packstack.
+
+Instalando o repositório Openstack:
+
+```
+sudo yum install -y centos-release-openstack-newton
+```
+
+Instalando o utilitário Packstack:
+
+```
+sudo yum update -y
+sudo yum install -y openstack-packstack
+```
+
+Rodando packstack para instalar o Openstack:
+
+```
+packstack --allinone --os-ceilometer-install=n --default-password=stack --os-neutron-ml2-mechanism-drivers=openvswitch
+```
+
+As opções adotadas incluem uma senha mais simples para os serviços que requerem autenticação e poder de administração e a utilização do openvswitch nas configurações de rede. Para evitar instalação de serviços desnecessários que podem aumentar o tempo desse passo, o ceilometer não é instalado.
+
+Depois de finalizada a instalação, o packstack cria algumas bridges necessárias para a configuração de rede.
+Para verificar, basta rodar o comando **ovs-vsctl show** e uma resposta similar a resposta abaixo será mostrada:
+
+```
+[root@packstack]# ovs-vsctl show 
+1767e50b-ce3d-4237-9d9f-57827aea975c
+    Manager "ptcp:6640:127.0.0.1"
+        is_connected: true
+    Bridge br-ex
+        Port br-ex
+            Interface br-ex
+                type: internal
+        Port "qg-120df867-d4"
+            Interface "qg-120df867-d4"
+                type: internal
+    Bridge br-tun
+        Controller "tcp:127.0.0.1:6633"
+            is_connected: true
+        fail_mode: secure
+        Port br-tun
+            Interface br-tun
+                type: internal
+        Port patch-int
+            Interface patch-int
+                type: patch
+                options: {peer=patch-tun}
+    Bridge br-int
+        Controller "tcp:127.0.0.1:6633"
+            is_connected: true
+        fail_mode: secure
+        Port br-int
+            Interface br-int
+                type: internal
+        Port patch-tun
+            Interface patch-tun
+                type: patch
+                options: {peer=patch-int}
+        Port "tap221493a5-23"
+            tag: 1
+            Interface "tap221493a5-23"
+                type: internal
+        Port "qr-56c9a0a2-c2"
+            tag: 1
+            Interface "qr-56c9a0a2-c2"
+                type: internal
+    ovs_version: "2.5.0"
+```
+
+
+
+
+
 
