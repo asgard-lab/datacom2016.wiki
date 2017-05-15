@@ -217,7 +217,53 @@ Adicionar o ligamento entre a bridge e a interface:
 ```
 ovs-vsctl add-port br-ex enp15s0
 ```
+```
+[root@packstack ~]# ovs-vsctl show 
+1767e50b-ce3d-4237-9d9f-57827aea975c
+    Manager "ptcp:6640:127.0.0.1"
+    Bridge br-ex
+        Controller "tcp:127.0.0.1:6633"
+        fail_mode: secure
+        Port "enp15s0"
+            Interface "enp15s0"
+        Port br-ex
+            Interface br-ex
+                type: internal
+        Port "qg-120df867-d4"
+            Interface "qg-120df867-d4"
+                type: internal
+        Port phy-br-ex
+            Interface phy-br-ex
+                type: patch
+                options: {peer=int-br-ex}
+    Bridge br-tun
+        Controller "tcp:127.0.0.1:6633"
+        fail_mode: secure
+        Port br-tun
+            Interface br-tun
+                type: internal
+        Port patch-int
+            Interface patch-int
+                type: patch
+                options: {peer=patch-tun}
+    Bridge br-int
+        Controller "tcp:127.0.0.1:6633"
+        fail_mode: secure
+        Port br-int
+            Interface br-int
+                type: internal
+        Port int-br-ex
+            Interface int-br-ex
+                type: patch
+                options: {peer=phy-br-ex}
+        Port patch-tun
+            Interface patch-tun
+                type: patch
+                options: {peer=patch-int}
+    ovs_version: "2.5.0"
+```
 
+Alguns arquivos de configuração do Openstack devem ser editados para configurar a rede Vlan. Na versão Newton do Openstack, utilizando o openvswitch como mechanism driver, esses arquivos são os arquivos **ml2_conf.ini** e **openvswitch_agent.ini**. É importante salientar que essas opções podem estar em arquivos diferentes em outras versões do openstack, ou quando se escolher utilizar de um mechanism driver distinto. Esses arquivos se encontram no caminho **/etc/neutron/plugins/ml2**.
 
 
 
