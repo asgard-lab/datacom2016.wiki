@@ -217,6 +217,7 @@ Adicionar o ligamento entre a bridge e a interface:
 ```
 ovs-vsctl add-port br-ex enp15s0
 ```
+No print abaixo, é possível perceber que a bridge br-ex está ligada à interface enp15s0.
 ```
 [root@packstack ~]# ovs-vsctl show 
 1767e50b-ce3d-4237-9d9f-57827aea975c
@@ -263,7 +264,30 @@ ovs-vsctl add-port br-ex enp15s0
     ovs_version: "2.5.0"
 ```
 
-Alguns arquivos de configuração do Openstack devem ser editados para configurar a rede Vlan. Na versão Newton do Openstack, utilizando o openvswitch como mechanism driver, esses arquivos são os arquivos **ml2_conf.ini** e **openvswitch_agent.ini**. É importante salientar que essas opções podem estar em arquivos diferentes em outras versões do openstack, ou quando se escolher utilizar de um mechanism driver distinto. Esses arquivos se encontram no caminho **/etc/neutron/plugins/ml2**.
+Alguns arquivos de configuração do Openstack devem ser editados para configurar a rede Vlan. Na versão Newton do Openstack, utilizando o openvswitch como mechanism driver, esses arquivos são os arquivos **ml2_conf.ini** e **openvswitch_agent.ini**. É importante salientar que essas opções podem estar em arquivos diferentes em  diferentes versões do openstack, ou quando se escolher utilizar de um mechanism driver distinto. Esses arquivos se encontram no caminho **/etc/neutron/plugins/ml2**. Essa configuração é perdida quando se roda o utilitário do packstack, então é bom sempre checar se ainda está configurado dessa maneira.
+
+No ml2_conf.ini:
+
+```
+Na sessão ml2
+tenant_network_type=vlan
+type_drivers = vlan
+
+Na sessão ml2_type_vlan
+network_vlan_ranges = physnet-ex:1:1000
+```
+
+No openvswitch_agent.ini
+
+```
+bridge_mappings = physnet-ex:br-ex
+```
+
+Portando o Driver Datacom:
+
+Os passos seguintes mostram como portar o driver datacom dentro do ambiente packstack, considerando que a imagem do switch datacom já se encontra virtualizada no ambiente e que seja possível conectar a interface de gerência dentro do servidor.
+
+
 
 
 
