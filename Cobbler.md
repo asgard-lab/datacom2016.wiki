@@ -293,7 +293,7 @@ service cobbler restart
 cobbler sync
 ```
 
-#Considerações Finais
+# Considerações Finais
 
 Antes de realizar qualquer operação do cobbler, é necessário verificar se o apache está funcionando.
 ```
@@ -321,7 +321,7 @@ Se não, incluir essa linha no arquivo. Por fim, fazer um restart do serviço:
 sudo /etc/init.d/apache2 restart
 ```
 
-#Outros comandos que podem ser úteis
+# Outros comandos que podem ser úteis
 
 Para listar os sistemas operacionais já adicionados no Cobbler
 ```
@@ -333,7 +333,7 @@ Caso seja necessário remover uma entrada de sistema operacional no Cobbler util
 sudo cobbler system remove --name=storage_ubuntu
 ```
 
-##Problema na instalação automática através do Cobbler devido a uma configuração prévia do LVM:
+## Problema na instalação automática através do Cobbler devido a uma configuração prévia do LVM:
 Esse problema pode ocorrer quando se tenta instalar o ubuntu para substituir uma instalação anterior do CentOS. Uma solução realizar o boot por uma sessão live e colocar o seguinte comando:
 
 ```
