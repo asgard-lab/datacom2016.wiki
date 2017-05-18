@@ -132,7 +132,7 @@ manage_reverse_zones: ['10']
 
 manage_reverse_zones: ['10.240.0']
 
-## Fico dessa maneira pois apesar de ser da faixa 10, estamos utilizando a máscara 255.255.255.0 equivalente a classe C
+## Ficou dessa maneira pois apesar de ser da faixa 10, estamos utilizando a máscara 255.255.255.0, equivalente a classe C
 ```
 
 É necessário editar o arquivo **/etc/cobbler/named.template** para que a porta listen-on tenha o endereço IP interno do ambiente cobbler.
