@@ -39,9 +39,9 @@ Instalar os pacotes necessários (realizar essas operações como usuário root)
 apt-get install cobbler dhcp3-server
 ```
 
-No ubuntu 16 ou mais recente
+Para o ubuntu 16 ou mais recente
 ```
-sudo apt-get install -y isc-dhcp-server
+sudo apt-get install -y cobbler isc-dhcp-server
 ```
 
 ### Configuração do servidor DHCP
