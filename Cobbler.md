@@ -38,6 +38,9 @@ Instalar os pacotes necessários (realizar essas operações como usuário root)
 ```
 apt-get install cobbler dhcp3-server
 ```
+
+No ubuntu 16 ou mais recente
+
 ### Configuração do servidor DHCP
 Para que o boot das máquinas target pela rede tenha sucesso, é necessário configurar o servidor DHCP na máquina de deploy.  
 Abrir o arquivo de configuração **/etc/cobbler/settings** e editar as seguintes linhas (de acordo com a configuração de rede adotada):
