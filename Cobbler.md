@@ -40,6 +40,9 @@ apt-get install cobbler dhcp3-server
 ```
 
 No ubuntu 16 ou mais recente
+```
+sudo apt-get install -y isc-dhcp-server
+```
 
 ### Configuração do servidor DHCP
 Para que o boot das máquinas target pela rede tenha sucesso, é necessário configurar o servidor DHCP na máquina de deploy.  
