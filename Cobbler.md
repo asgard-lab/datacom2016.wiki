@@ -379,6 +379,22 @@ Para que a alteração em **/etc/sysctl.conf** tenha efeito, rodar o seguinte co
 sudo sysctl -p /etc/sysctl.conf
 ```
 
+#DHCPD Ubuntu 16
+
+
+Exemplo de rede feita no ubuntu 16 que parou de dar erro no serviço isc dhcp
+```
+ vim /etc/hcp/dhcpd.conf
+```
+
+```
+subnet 10.240.0.0 netmask 255.255.0.0 {
+range 10.240.0.2 10.240.2.250;
+option domain-name-servers 192.168.1.1, 192.168.0.1;
+option routers 10.240.0.1;
+option broadcast-address 10.0.255.255;
+}
+```
 #Referência
 
 Tutorial Cobbler: [[https://thornelabs.net/2015/11/26/install-and-configure-cobbler-on-ubuntu-1404.html]]
