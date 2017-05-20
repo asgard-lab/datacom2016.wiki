@@ -222,3 +222,37 @@ Faça seu script rodar toda vez que reiniciar copiando ele para /etc/init.d e pa
 sudo cp nat.sh /etc/init.d/
 sudo ln -s /etc/init.d/nat.sh /etc/rc2.d/S95masquradescript
 ```
+
+# Adicional
+Algumas versões do ubuntu precisam disso
+Confira se o comando abaixo da a resposta 1
+```
+cat /proc/sys/net/ipv4/ip_forward
+```
+Resposta esperada
+```
+1
+```
+
+Se der a resposta zero então rode o comando
+```
+sysctl -w net.ipv4.ip_forward=1
+
+```
+
+E confira novamente se a resposta foi 1
+```
+cat /proc/sys/net/ipv4/ip_forward
+```
+Resposta esperada
+```
+1
+```
+
+
+Referências
+https://help.ubuntu.com/community/Router
+
+A se utilizar ainda
+https://help.ubuntu.com/community/Router/Firewall
+https://help.ubuntu.com/community/dhcp3-server
