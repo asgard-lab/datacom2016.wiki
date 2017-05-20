@@ -138,3 +138,87 @@ Primeiramente usamos a linha de comando para setar duas váriaveis que serão ut
 EXTIF="eth0"
 INTIF="eth1"
 ```
+Crie um arquivo, digamos nat.sh
+
+```
+touch nat.sh
+```
+Dê permissão de execução no script
+```
+chmod a+x nat.sh
+```
+
+Coloque o seguinte conteudo dentro do arquivo
+```
+echo -e "\n\nLoading simple rc.firewall-iptables version $FWVER..\n"
+DEPMOD=/sbin/depmod
+MODPROBE=/sbin/modprobe
+
+EXTIF="eth0"
+INTIF="eth1"
+#INTIF2="eth0"
+echo "   External Interface:  $EXTIF"
+echo "   Internal Interface:  $INTIF"
+
+#======================================================================
+#== No editing beyond this line is required for initial MASQ testing == 
+echo -en "   loading modules: "
+echo "  - Verifying that all kernel modules are ok"
+$DEPMOD -a
+echo "----------------------------------------------------------------------"
+echo -en "ip_tables, "
+$MODPROBE ip_tables
+echo -en "nf_conntrack, " 
+$MODPROBE nf_conntrack
+echo -en "nf_conntrack_ftp, " 
+$MODPROBE nf_conntrack_ftp
+echo -en "nf_conntrack_irc, " 
+$MODPROBE nf_conntrack_irc
+echo -en "iptable_nat, "
+$MODPROBE iptable_nat
+echo -en "nf_nat_ftp, "
+$MODPROBE nf_nat_ftp
+echo "----------------------------------------------------------------------"
+echo -e "   Done loading modules.\n"
+echo "   Enabling forwarding.."
+echo "1" > /proc/sys/net/ipv4/ip_forward
+echo "   Enabling DynamicAddr.."
+echo "1" > /proc/sys/net/ipv4/ip_dynaddr 
+echo "   Clearing any existing rules and setting default policy.."
+
+iptables-restore <<-EOF
+*nat
+-A POSTROUTING -o "$EXTIF" -j MASQUERADE
+COMMIT
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+-A FORWARD -i "$EXTIF" -o "$INTIF" -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT 
+-A FORWARD -i "$INTIF" -o "$EXTIF" -j ACCEPT
+-A FORWARD -j LOG
+COMMIT
+EOF
+
+echo -e "\nrc.firewall-iptables v$FWVER done.\n"
+```
+
+Teste seu script
+```
+sudo sh nat.sh
+```
+
+E agora teste seu script em uma máquina da rede interna, se ela for linux você pode testar pingando o DNS do google: (cuidado para não fazer isso de dentro da Ufscar)
+Comando para rodar em uma OUTRA MÁQUINA DENTRO DA REDE INTERNA
+```
+ping -c 3 -W 10 8.8.8.8
+```
+
+Se pingou significa que seu linux ubuntu é um servidor NAT
+
+Faça seu script rodar toda vez que reiniciar copiando ele para /etc/init.d e para /etc/rc2.d/ com os comandos
+
+```
+sudo cp nat.sh /etc/init.d/
+sudo ln -s /etc/init.d/nat.sh /etc/rc2.d/S95masquradescript
+```
