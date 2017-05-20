@@ -86,6 +86,18 @@ enabled
 Por fim pigue o site do ubuntu (pelo nome para testar já o DNS também)
 ping -c 3 -W 10 ubuntu.com
 ```
+Resposta esperada
+```
+PING ubuntu.com (82.211.81.166) 56(84) bytes of data.
+64 bytes from signey.ubuntu.com (82.211.81.166): icmp_seq=1 ttl=43 time=99.9 ms
+64 bytes from signey.ubuntu.com (82.211.81.166): icmp_seq=2 ttl=43 time=109 ms
+64 bytes from signey.ubuntu.com (82.211.81.166): icmp_seq=3 ttl=43 time=100 ms
+
+--- ubuntu.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2001ms
+rtt min/avg/max/mdev = 99.982/103.450/109.419/4.254 ms
+```
+
 # Caso 2 - internet chega no eth0 com IP setado por dhcp
 Esse caso é mais fácil e então basta o arquivo /etc/network/interfaces ficar assim:
 ```
@@ -95,4 +107,34 @@ iface lo inet loopback
 
 auto eth0
 iface eth0 inet dhcp
+```
+E repita os passos iguais do caso 1 para reiniciar o serviço e testar o ping de internet.
+
+# Configurando a rede interna
+Esse tutorial visa uma rede interna cabeada
+Se quiser usar wireless ou fazer uma bridge cabeada wireless vá para
+https://help.ubuntu.com/community/Router
+e lá tem as instruções
+
+Seguindo com o caso cabeado você ainda vai ter que editar o /etc/network/interfaces colocando agora as configurações do eth1
+Abaixo um exemplo de configuração de eth1
+```
+# Set up the internal wired network
+#
+# Don't forget to change eth1 to the proper name of the internal
+# wired network interface if applicable.
+#
+auto eth1
+iface eth1 inet static
+    address 192.168.0.1
+    network 192.168.0.0
+    netmask 255.255.255.0
+    broadcast 192.168.0.255
+```
+# Script muito legal que configura basicamente o NAT para utilização
+
+Primeiramente usamos a linha de comando para setar duas váriaveis que serão utilizadas no script, que você pode opcionalmente colocar dentro do script. EXTIF é a interface externa INTIF é a interface interna.
+```
+EXTIF="eth0"
+INTIF="eth1"
 ```
