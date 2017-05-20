@@ -59,4 +59,29 @@ E o arquivo /etc/resolv.conf da seguinte maneira
 nameserver xxx.xxx.xxx.xxx
 nameserver xxx.xxx.xxx.xxx
 ```
+Salve os arquivos e teste se a internet está funcionando
+```
+sudo /etc/init.d/networking restart
+```
+Ou seu equivalente
+```
+sudo systemctl restart networking
+```
 
+E esses comandos ajudaram a testar se as configurações do serviço de rede estão ok
+```
+systemctl is-active networking
+```
+Resposta esperada
+```
+active
+```
+systemctl is-enabled networking
+```
+Resposta esperada
+```
+enabled
+```
+Por fim pigue o site do ubuntu (pelo nome para testar já o DNS também)
+ping -c 3 -W 10 ubuntu.com
+```
