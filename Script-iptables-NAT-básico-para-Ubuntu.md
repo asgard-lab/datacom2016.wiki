@@ -33,6 +33,7 @@ systemctl is-enable NetworkManager
 
 Uma vez que está desligado, você terá que setar as suas interfaces manualmente
 
+# Caso 1 - internet chega no eth0 com IP fixo
 Comece com o caso onde sua internet chega no eth0 sem DHCP, e que você tem que setar manualmente o IP, o gateway e o DNS.
 
 Então primeiro você editará o arquivo /etc/network/interfaces da seguinte maneira
@@ -84,4 +85,14 @@ enabled
 ```
 Por fim pigue o site do ubuntu (pelo nome para testar já o DNS também)
 ping -c 3 -W 10 ubuntu.com
+```
+# Caso 2 - internet chega no eth0 com IP setado por dhcp
+Esse caso é mais fácil e então basta o arquivo /etc/network/interfaces ficar assim:
+```
+# interfaces(5) file used by ifup(8) and ifdown(8)
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
 ```
