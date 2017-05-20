@@ -17,4 +17,46 @@ ou ainda
 ```
 ifconfig
 ```
+Normalmente a recomendação é desligar o serviço Network Manager e o comando para isso é
+```
+systemctl disable NetworkManager
+```
+Para checar se o serviço está rodando
+```
+systemctl is-active NetworkManager
+```
+
+E desabilitado na inicialização
+```
+systemctl is-enable NetworkManager
+```
+
+Uma vez que está desligado, você terá que setar as suas interfaces manualmente
+
+Comece com o caso onde sua internet chega no eth0 sem DHCP, e que você tem que setar manualmente o IP, o gateway e o DNS.
+
+Então primeiro você editará o arquivo /etc/network/interfaces da seguinte maneira
+```
+# Set up the local loopback interface
+auto lo
+iface lo inet loopback
+
+# Set up the External interface
+#
+# For every xxx.xxx.xxx.xxx, enter the numeric address given to you
+# by your Internet provider. Don't forget to change eth0 to the proper
+# name of the external interface if applicable.
+#
+auto eth0
+iface eth0 inet static
+    address xxx.xxx.xxx.xxx
+    netmask xxx.xxx.xxx.xxx
+    gateway xxx.xxx.xxx.xxx
+```
+
+E o arquivo /etc/resolv.conf da seguinte maneira
+```
+nameserver xxx.xxx.xxx.xxx
+nameserver xxx.xxx.xxx.xxx
+```
 
