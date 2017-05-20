@@ -1,4 +1,4 @@
-#NAT e routing usando o sistema operacional Linux Ubuntu
+# NAT e routing usando o sistema operacional Linux Ubuntu
 Suponha uma configuração básica onde você tem um servidor com duas placas de rede e que você quer utilizar o Linux Ubuntu para fazer um NAT router com esse sistema operacional.
 
 
