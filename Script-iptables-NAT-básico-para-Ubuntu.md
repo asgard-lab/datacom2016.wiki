@@ -141,13 +141,24 @@ sudo apt-get install isc-dhcp-server
 ```
 vim /etc/dhcp/dhcpd.conf 
 ```
-E coloque o seguinte trecho dentro do arquivo (supondo que sua rede seja dessa faixa)
+E esse é um exemplo de um arquivo (supondo que sua rede seja dessa faixa)
 ```
 option subnet-mask 255.255.0.0;
 option broadcast-address 10.240.255.255;
-option routers 192.168.88.1;
-option domain-name-servers 10.240.0.1, 192.168.88.1;
+option routers 10.240.0.1;
 option domain-name "yoda.local";
+option domain-name-servers ns1.yoda.local, ns2.yoda.local;
+
+default-lease-time 600;
+max-lease-time 7200;
+
+subnet 10.240.0.0 netmask 255.255.0.0 {
+range 10.240.0.2 10.240.255.254;
+option domain-name-servers 8.8.8.8, 8.8.4.4;
+option routers 10.240.0.1;
+option broadcast-address 10.240.255.255;
+}
+
 ```
 Depois no arquivo /etc/default/isc-dhcp-server qual a interface irá servir DHCP
 No meu caso com o nome da interface servidora DHCp era enp1s0f0 ficou
