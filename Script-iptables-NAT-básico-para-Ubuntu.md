@@ -137,6 +137,25 @@ Instale o serviço de DHCP com o comando:
 sudo apt-get install isc-dhcp-server
 ```
 
+# Configurando o servidor DHCP
+```
+vim /etc/dhcp/dhcpd.conf 
+```
+E coloque o seguinte trecho dentro do arquivo (supondo que sua rede seja dessa faixa)
+```
+option subnet-mask 255.255.0.0;
+option broadcast-address 10.240.255.255;
+option routers 192.168.88.1;
+option domain-name-servers 10.240.0.1, 192.168.88.1;
+option domain-name "yoda.local";
+```
+Depois no arquivo /etc/default/isc-dhcp-server qual a interface irá servir DHCP
+No meu caso com o nome da interface servidora DHCp era enp1s0f0 ficou
+```
+INTERFACESv4="enp1s0f0"
+INTERFACESv6=""
+```
+
 # Script muito legal que configura basicamente o NAT para utilização
 
 Primeiramente usamos a linha de comando para setar duas váriaveis que serão utilizadas no script, que você pode opcionalmente colocar dentro do script. EXTIF é a interface externa INTIF é a interface interna.
