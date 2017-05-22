@@ -28,7 +28,7 @@ systemctl is-active NetworkManager
 
 E desabilitado na inicialização
 ```
-systemctl is-enable NetworkManager
+systemctl is-enabled NetworkManager
 ```
 
 Uma vez que está desligado, você terá que setar as suas interfaces manualmente
@@ -131,6 +131,12 @@ iface eth1 inet static
     netmask 255.255.255.0
     broadcast 192.168.0.255
 ```
+# Instale o serviço de DHCP
+Instale o serviço de DHCP com o comando:
+```
+sudo apt-get install isc-dhcp-server
+```
+
 # Script muito legal que configura basicamente o NAT para utilização
 
 Primeiramente usamos a linha de comando para setar duas váriaveis que serão utilizadas no script, que você pode opcionalmente colocar dentro do script. EXTIF é a interface externa INTIF é a interface interna.
