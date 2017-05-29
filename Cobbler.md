@@ -350,7 +350,7 @@ Com a informação do grupo a ser deletado, rodar o seguinte comando:
 sudo vgremove <groupname>
 ```
 
-#Configuração deploy como NAT
+# Configuração deploy como NAT
 Para garantir que os sistemas da rede interna consigam acesso a internet, é necessário garantir que a máquina deploy faça encaminhe as requisições dessas máquinas e comporte-se como um NAT. Considerando o seguinte cenário:
 
 ```
