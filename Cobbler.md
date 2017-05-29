@@ -7,7 +7,8 @@ As máquinas target devem ser configuradas, através da BIOS, para realizar o bo
 
 ## Configuração da máquina de deploy
 O ubuntu server 14.04 deve ser instalado na máquina de deploy. Considerando uma máquina com pelo menos duas interfaces de rede, atribuir uma dessas interfaces à conexão com a internet e outra para a rede interna que estará conectada a uma topologia de rede na qual as máquinas target também estarão conectadas.
-###Exemplo:
+
+### Exemplo:
 Máquina com interfaces de rede eth0 e eth1.  
 **eth0:** conexão com a internet. Endereço IP determinado pelo servidor DHCP da rede.  
 **eth1:** rede interna, a interface é configurada com um endereço IP fixo. Para isso, abrir o arquivo **/etc/network/interfaces** e editar com as configurações de sua topologia de rede, por exemplo:  
