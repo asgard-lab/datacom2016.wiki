@@ -9,6 +9,6 @@ Nesse ambiente de testes foram utilizados dois switches Datacom: um da família 
 # Descrição do ambiente
 
 O diagrama a seguir representa a configuração adotada:
-![Diagrama Testbed](https://github.com/asgard-lab/datacom2016/blob/master/images/Diagrama_Openstack4.png)
+![Diagrama Testbed](https://github.com/asgard-lab/datacom2016/blob/master/images/topologiaTestes.jpeg)
 
 # Preparação do servidor CentOS
