@@ -90,6 +90,56 @@ systemctl enable network
 systemctl start network
 ```
 
+Para evitar problemas de permissão enquanto o packstack estiver rodando, é recomendável desabilitar o SELinux no servidor. Desabilitando o SELinux e verificando a sua configuração:
+
+```
+setenforce 0 ; sed -i 's/=enforcing/=disabled/g' /etc/sysconfig/selinux
+getenforce           #(A resposta esperada é Permissive)
+```
+
+# Rodando o utilitário Packstack e configuração da rede
+
+Os comandos a seguir foram realizados como usuário comum, no nó controller.
+
+Instalando o repositório Openstack:
+
+```
+sudo yum install -y centos-release-openstack-newton
+```
+
+Instalando o utilitário Packstack:
+
+```
+sudo yum update -y
+sudo yum install -y openstack-packstack
+```
+
+Gerando um arquivo de configuração do Packstack:
+
+```
+packstack --gen-answer-file=newton-answer.txt
+```
+
+Editando o arquivo de configuração do packstack gerado anteriormente (newton-answer.txt) para descrever o ambiente, nos seguintes campos (lembrando que o endereço do nó controller é 192.168.88.150 e o endereço do nó compute2 é 192.168.88.156):
+
+```
+CONFIG_CONTROLLER_HOST=192.168.88.150
+CONFIG_COMPUTE_HOSTS=192.168.88.150,192.168.88.156
+CONFIG_NETWORK_HOSTS=192.168.88.150
+CONFIG_PROVISION_DEMO=n
+CONFIG_CEILOMETER_INSTALL=n
+CONFIG_KEYSTONE_ADMIN_PW=stack
+CONFIG_NEUTRON_ML2_TYPE_DRIVERS=vlan
+CONFIG_NEUTRON_ML2_MECHANISM_DRIVERS=openvswitch
+CONFIG_NEUTRON_ML2_TENANT_NETWORK_TYPES=vlan
+CONFIG_NEUTRON_ML2_VLAN_RANGES=physnet1:1000:2000
+CONFIG_NEUTRON_OVS_BRIDGE_MAPPINGS=physnet1:br-eth1
+
+```
+
+Nesse momento o mechanism driver listado é apenas o openvswitch. Depois de portar o driver, o packstack será rodado novamente indicando o novo mechanism driver datacom.
+
+
 
 # Apêndice
 ### Configuração do endereço da interface de gerenciamento do switch Datacom
