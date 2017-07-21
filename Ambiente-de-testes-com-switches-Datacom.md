@@ -306,7 +306,7 @@ def upgrade():
 
 ```
 
-Obs: o nome (id + datacom) e o caminho desses arquivos são informados na saída do comando neutron-db-manage.
+**Obs:** o nome (id + datacom) e o caminho desses arquivos são informados na saída do comando neutron-db-manage.
 
 Após cada uma das edições, rodar o seguinte comando:
 
@@ -337,14 +337,28 @@ Atualizar o serviço que utiliza esse arquivo:
 systemctl daemon-reload
 ```
 
-Por fim, rodar novamente o comando packstack, indicando o novo ml2_mechanism_driver datacom no comando:
+Por fim, rodar novamente o comando packstack, indicando o arquivo de respostas com a adição do mechanism driver datacom:
 
 ```
-packstack --allinone --os-ceilometer-install=n --default-password=stack --os-neutron-ml2-mechanism-drivers=openvswitch,datacom
+packstack --answer-file=newton-answer.txt
 ```
 
+Configurações do newton-answer.txt:
 
+```
+CONFIG_CONTROLLER_HOST=192.168.88.150
+CONFIG_COMPUTE_HOSTS=192.168.88.150,192.168.88.156
+CONFIG_NETWORK_HOSTS=192.168.88.150
+CONFIG_PROVISION_DEMO=n
+CONFIG_CEILOMETER_INSTALL=n
+CONFIG_KEYSTONE_ADMIN_PW=stack
+CONFIG_NEUTRON_ML2_TYPE_DRIVERS=vlan
+CONFIG_NEUTRON_ML2_MECHANISM_DRIVERS=openvswitch,datacom
+CONFIG_NEUTRON_ML2_TENANT_NETWORK_TYPES=vlan
+CONFIG_NEUTRON_ML2_VLAN_RANGES=physnet1:1000:2000
+CONFIG_NEUTRON_OVS_BRIDGE_MAPPINGS=physnet1:br-eth1
 
+```
 
 # Configuração da rede
 
