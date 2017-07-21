@@ -81,6 +81,32 @@ GATEWAY=192.168.88.1
 
 Desabilitar em ambos os nós alguns serviços:
 
+```
+systemctl disable firewalld
+systemctl stop firewalld
+systemctl disable NetworkManager
+systemctl stop NetworkManager
+systemctl enable network
+systemctl start network
+```
 
-# Apêndice A
-## Configuração do endereço da interface de gerenciamento do switch Datacom
+
+# Apêndice
+### Configuração do endereço da interface de gerenciamento do switch Datacom
+### Configuração do hostname da máquina
+
+É necessário garantir que o hostname da máquina seja o mesmo que está listado no arquivo de configuração ml2_conf_datacom.ini.
+
+Trocando e configurando o hostname (caso necessário):
+```
+#Troca o nome do hostname
+hostnamectl set-hostname packstack
+
+#Confere a troca do hostname
+hostnamectl status
+```
+Editar o arquivo /etc/sysconfig/network com o nome do servidor (nesse exemplo, compute2):
+```
+HOSTNAME=compute2
+
+```
