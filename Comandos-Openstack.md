@@ -54,3 +54,15 @@ nova keypair-add --pub-key id_rsa_demo.pub demo
 
 Se tornar o usuário demo:
 
+```
+source keystonerc_demo
+```
+
+Criar uma rede privada (como demo):
+
+```
+neutron net-create net0
+neutron subnet-create --name net0-subnet0 \
+  --dns-nameserver 192.168.88.1 net0 10.0.0.0/24
+```
+
