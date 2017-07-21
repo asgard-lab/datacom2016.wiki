@@ -45,6 +45,26 @@ export OS_AUTH_URL=http://10.15.0.7:35357/v2.0/
 export PS1='[\u@\h \W(keystone_demo)]\$ '
 ```
 
+Separar os nós em diferentes zonas usando o host aggregate:
+
+```
+nova aggregate-create test-aggregate0 teste-0
+nova aggregate-create test-aggregate1 teste-1
+```
+Listar os host-aggregates para recuperar seus id's:
+
+```
+nova aggregate-list
+```
+Adicionar o host em uma das availability zones:
+
+```
+nova aggregate-add-host 1 controller
+```
+```
+nova aggregate-add-host 2 compute2
+```
+
 Criar um keypair (ainda como admin):
 
 ```
@@ -65,4 +85,6 @@ neutron net-create net0
 neutron subnet-create --name net0-subnet0 \
   --dns-nameserver 192.168.88.1 net0 10.0.0.0/24
 ```
+
+Listar as redes para recuperar o id
 
