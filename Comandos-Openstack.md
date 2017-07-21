@@ -86,5 +86,15 @@ neutron subnet-create --name net0-subnet0 \
   --dns-nameserver 192.168.88.1 net0 10.0.0.0/24
 ```
 
-Listar as redes para recuperar o id
+Listar as redes para recuperar o id:
+```
+neutron net-list
+```
+Lançar a VM com as informações desejadas:
+
+```
+nova boot --poll --flavor <nome_do_flavor> --image <nome_da_imagem> \
+  --nic net-id=<id_da_rede> --availability-zone <nome_da_zona> \
+  --key-name <nome_da_chave>
+```
 
