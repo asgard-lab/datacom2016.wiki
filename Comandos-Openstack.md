@@ -1,0 +1,56 @@
+# Comandos Openstack:
+
+Tornando-se um usuário admin:
+
+```
+source keystone_admin
+```
+Criar uma imagem de disco:
+```
+wget http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img
+openstack image create "cirros" --file cirros-0.3.4-x86_64-disk.img --disk-format qcow2 --container-format bare --public
+```
+Criar a rede externa:
+
+```
+neutron net-create external --router:external=True
+neutron subnet-create --disable-dhcp external 192.168.88.0/24
+```
+
+Criar um flavor para teste:
+
+```
+nova flavor-create m1.nano auto 128 1 1
+```
+
+Criar um usuário sem privilégios administrativos:
+```
+openstack project create --description "Demo Project" demo
+openstack user create --project demo --password demo demo
+```
+
+Criar um arquivo keystonerc_demo para armazenar as credenciais do usuário demo:
+
+```
+vim keystonerc_demo
+```
+
+Conteúdo:
+
+```
+export OS_USERNAME=demo
+export OS_TENANT_NAME=demo
+export OS_PASSWORD=demo
+export OS_AUTH_URL=http://10.15.0.7:35357/v2.0/
+export PS1='[\u@\h \W(keystone_demo)]\$ '
+```
+
+Criar um keypair (ainda como admin):
+
+```
+ssh-keygen -t rsa -b 2048 -N '' -f id_rsa_demo
+nova keypair-add --pub-key id_rsa_demo.pub demo
+```
+
+Se tornar o usuário demo:
+
