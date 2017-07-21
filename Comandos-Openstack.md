@@ -118,5 +118,17 @@ ip netns
 
 Saída exemplo:
 ```
+qdhcp-9f3c49cd-7525-4d7a-aeb2-ab7b941c3b89
+```
+O namespace é nomeado da seguinte maneira: q equivale a quantum, o módulo de rede anterior, dhcp significa que o namespace é do dhcp, seguido pelo id da rede que esse dhcp pertence.
 
+Executar um bash nesse namespace:
+
+```
+ip netns exec qdhcp-9f3c49cd-7525-4d7a-aeb2-ab7b941c3b89 bash
+```
+Com o comando ifconfig, é possível perceber que a denonimação das interfaces e os endereços mudaram. A partir daí é possível acessar a VM.
+
+```
+ssh cirros@ <endereçoIP>
 ```
