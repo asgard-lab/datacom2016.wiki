@@ -97,7 +97,7 @@ setenforce 0 ; sed -i 's/=enforcing/=disabled/g' /etc/sysconfig/selinux
 getenforce           #(A resposta esperada é Permissive)
 ```
 
-# Rodando o utilitário Packstack e configuração da rede
+# Rodando o utilitário Packstack
 
 Os comandos a seguir foram realizados como usuário comum, no nó controller.
 
@@ -138,6 +138,17 @@ CONFIG_NEUTRON_OVS_BRIDGE_MAPPINGS=physnet1:br-eth1
 ```
 
 Nesse momento o mechanism driver listado é apenas o openvswitch. Depois de portar o driver, o packstack será rodado novamente indicando o novo mechanism driver datacom.
+
+Rodar o comando packstack, indicando as novas configurações:
+
+```
+packstack --answer-file=newton-answer.txt
+```
+# Configuração da rede
+
+Nessa sessão será descrita a configuração da rede interna de comunicação entre as VMs. O acesso à internet não foi configurado nesse ambiente de teste.
+
+# Portando o driver para o ambiente
 
 
 
