@@ -378,8 +378,73 @@ No arquivo **openvswitch_agent.ini**, no nó controller e no nó compute, garant
 ```
 integration_bridge = br-int
 bridge_mappings = physnet1:br-eth1
+```
+O nó controller também é o nó network na configuração adotada. É necessário editar o arquivo de configuração da interface da rede de gerenciamento Openstack (nesse ambiente, a interface em1 do nó controller), deixando de associar o endereço estático a essa interface e associando esse endereço a uma bridge, chamada de br-ex.
+
+Conteúdo de /etc/sysconfig/network-scripts/ifcfg-em1
+```
+DEVICE=em1
+ONBOOT=yes
+```
+
+Criar o arquivo de configuração da br-ex:
+
+Conteúdo de /etc/sysconfig/network-scripts/ifcfg-br-ex
+```
+DEVICE=br-ex
+TYPE=Ethernet
+BOOTPROTO=static
+ONBOOT=yes
+NM_CONTROLLED=no
+IPADDR=192.168.88.150
+PREFIX=24
+GATEWAY=192.168.88.1
+PEERDNS=yes
+DNS1=208.67.222.222
+```
+A outra interface dos servidores deve ser configurada para garantir a conexão entre as VMs passando pelo switch datacom. Nessa interface não é configurado nenhum endereço, ela é apenas ligada à bridge da rede interna. No nó controller, é a interface em2:
+
+Conteúdo de /etc/sysconfig/network-scripts/ifcfg-em2
+```
+DEVICE=em2
+TYPE=Ethernet
+BOOTPROTO=none
+ONBOOT=yes
+NM_CONTROLLED=no
+```
+
+No nó compute2, a interface destinada para a rede vlan é a interface enp1s0f1.
+ 
+Conteúdo de /etc/sysconfig/network-scripts/ifcfg-enp1s0f1:
+```
+DEVICE=enp1s0f1
+TYPE=Ethernet
+BOOTPROTO=none
+ONBOOT=yes
+NM_CONTROLLED=no
+```
+
+Por fim, é necessário criar as bridges e realizar o bind às interfaces físicas equivalentes:
+
+No nó controller:
 
 ```
+ovs-vsctl add-br br-ex   
+
+ovs-vsctl add-br br-eth1 
+
+ovs-vsctl add-port br-ex em1;
+
+ovs-vsctl add-port br-eth1 em2; systemctl restart network
+```
+
+No nó compute2:
+
+```
+ovs-vsctl add-br br-eth1
+ovs-vsctl add-port br-eth1 enp1s0f1; systemctl restart network
+```
+
 
 
 
