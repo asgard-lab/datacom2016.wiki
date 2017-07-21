@@ -144,11 +144,211 @@ Rodar o comando packstack, indicando as novas configurações:
 ```
 packstack --answer-file=newton-answer.txt
 ```
+
+# Portando o Driver Datacom para o ambiente
+
+Os passos seguintes mostram como portar o driver datacom dentro do ambiente packstack. Esses ajustes são realizados no nó controller.
+
+Instalação dos pacotes necessários:
+
+```
+sudo yum install python-pip -y
+sudo yum install python-wheel -y
+
+sudo pip install --upgrade requests
+sudo pip install requests_toolbelt
+sudo pip install oslo.serialization
+```
+
+Alguns arquivos de configuração devem ser modificados para poder portar o driver. Dependendo da versão do Openstack que foi instalada pelo packstack, o caminho da localização dos arquivos pode ser diferente. Uma dica é procurar por esses arquivos pelo comando find. 
+
+Depois de instalado o packstack, deve-se informar ao packstack que existirá uma opção de driver datacom. Dentro do diretório site-packages, do python 2.7, existe um arquivo chamado neutron_350.py. É necessário editar esse arquivo e na OPTION_LIST dentro opção **os-neutron-ml2-mechanism-drivers** adicionar a opção datacom.
+
+```
+nano /usr/lib/python2.7/site-packages/packstack/plugins/neutron_350.py
+```
+
+Exemplo de como ficará após a edição:
+
+```
+            {"CMD_OPTION": "os-neutron-ml2-mechanism-drivers",
+             "CONF_NAME": "CONFIG_NEUTRON_ML2_MECHANISM_DRIVERS",
+             "PROMPT": ("Enter a comma separated ordered list of networking "
+                        "mechanism driver entrypoints"),
+             "OPTION_LIST": ["logger", "test", "linuxbridge", "openvswitch",
+                             "hyperv", "ncs", "arista", "cisco_nexus",
+                             "mlnx", "l2population", "sriovnicswitch", "datacom"],
+             "VALIDATORS": [validators.validate_multi_options],
+             "DEFAULT_VALUE": "openvswitch",
+             "MASK_INPUT": False,
+             "LOOSE_VALIDATION": False,
+             "USE_DEFAULT": False,
+             "NEED_CONFIRM": False,
+             "CONDITION": False},
+
+```
+
+Editar também o arquivo entry_points, no caminho **/usr/lib/python2.7/site-packages/neutron-9.2.0-py2.7.egg-info/** (lembrando que dependendo da versão, o caminho pode ser diferente).
+
+```
+nano /usr/lib/python2.7/site-packages/neutron-9.2.0-py2.7.egg-info/entry_points.txt
+```
+
+Dentro da seção **[neutron.ml2.mechanism_drivers]**, adicionar a seguinte linha:
+
+```
+datacom = neutron.plugins.ml2.drivers.datacom.mech_datacom:DatacomDriver
+```
+
+Exemplo de como ficará após a edição:
+```
+[neutron.ml2.mechanism_drivers]
+fake_agent = neutron.tests.unit.plugins.ml2.drivers.mech_fake_agent:FakeAgentMechanismDriver
+l2population = neutron.plugins.ml2.drivers.l2pop.mech_driver:L2populationMechanismDriver
+linuxbridge = neutron.plugins.ml2.drivers.linuxbridge.mech_driver.mech_linuxbridge:LinuxbridgeMechanismDriver
+logger = neutron.tests.unit.plugins.ml2.drivers.mechanism_logger:LoggerMechanismDriver
+macvtap = neutron.plugins.ml2.drivers.macvtap.mech_driver.mech_macvtap:MacvtapMechanismDriver
+openvswitch = neutron.plugins.ml2.drivers.openvswitch.mech_driver.mech_openvswitch:OpenvswitchMechanismDriver
+sriovnicswitch = neutron.plugins.ml2.drivers.mech_sriov.mech_driver.mech_driver:SriovNicSwitchMechanismDriver
+test = neutron.tests.unit.plugins.ml2.drivers.mechanism_test:TestMechanismDriver
+datacom = neutron.plugins.ml2.drivers.datacom.mech_datacom:DatacomDriver
+
+```
+
+Depois dessas edições, o código do driver deve ser colocado dentro do diretório de drivers. No nosso ambiente, esse diretório era **/usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom** (O diretório datacom foi criado nesse caminho).
+
+```
+git clone https://github.com/asgard-lab/driver /usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom
+
+```
+
+Dois arquivos devem ser copiados para diretórios específicos. O arquivo de criação e remoção das tabelas do driver datacom (datacom_init_opt.py) e o arquivo de configuração do plugin ml2 que descreve o ambiente (ml2_conf_datacom.ini). Para facilitar, esses arquivos encontram-se no diretório raiz do repositório do driver.
+
+```
+cp /usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom/datacom_init_ops.py /usr/lib/python2.7/site-packages/neutron/db/migration/alembic_migrations/
+cp /usr/lib/python2.7/site-packages/neutron/plugins/ml2/drivers/datacom/ml2_conf_datacom.ini /etc/neutron/plugins/ml2/
+```
+
+Agora, é necessário ajustar o banco de dados do neutron para que ele comporte as tabelas do driver datacom. Para isso, é utilizado o _wrapper_ do neutron **neutron-db-manage**, que utiliza a biblioteca Alembic para gerenciar a migração. Primeiramente, é necessário gerar o arquivo de configuração do banco de dados:
+
+```
+neutron-db-manage --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini revision -m "datacom"
+```
+
+Os arquivos **/etc/neutron/neutron.conf** e **/etc/neutron/plugins/ml2/ml2_conf.ini** armazenam as opções de configuração que são necessárias para o comando, como por exemplo a string de conexão ao banco de dados que está presente no primeiro arquivo.
+
+Esse comando gera dois arquivos de saída, pois atualmente, as migrações são divididas em 2 branches: um contract e um expand. No expand, são colocadas operações como a criação de tabelas, no contract, são colocadas operações como a destruição das tabelas. As operações são colocadas dentro da função upgrade.
+
+Nessa nova abordagem, o método downgrade não existe mais. Desse modo, o código relativo à remoção das tabelas foi colocado no arquivo que foi gerado dentro do branch contract, no método upgrade desse arquivo.
+
+Exemplo do conteúdo do arquivo **/usr/lib/python2.7/site-packages/neutron/db/migration/alembic_migrations/versions/newton/expand/cf094aef71b3_datacom.py**
+
+```
+Revision ID: cf094aef71b3
+Revises: 5cd92597d11d
+Create Date: 2017-05-26 14:57:55.967276
+
+"""
+
+# revision identifiers, used by Alembic.
+revision = 'cf094aef71b3'
+down_revision = '5cd92597d11d'
+
+from alembic import op
+import sqlalchemy as sa
+
+
+
+def upgrade():
+    op.create_table(
+        'datacomnetwork',
+        sa.Column('id', sa.String(length=36), nullable=False),
+        sa.Column('vlan', sa.Integer(), nullable=False, autoincrement=False),
+        sa.Column('name', sa.String(length=30), nullable=True),
+        sa.PrimaryKeyConstraint('id'))
+
+    op.create_table(
+        'datacomport',
+        sa.Column('id', sa.String(length=36), nullable=False),
+        sa.Column('network_id', sa.String(length=36), nullable=False, 
+            autoincrement=False),
+        sa.Column('neutron_port_id', sa.String(length=36),
+            autoincrement=False),
+        sa.Column('interface', sa.Integer(), nullable=False,
+            autoincrement=False),
+        sa.Column('switch', sa.String(length=36), nullable=False),
+        sa.ForeignKeyConstraint(['network_id'], ['datacomnetwork.id'] ),
+        sa.PrimaryKeyConstraint('id'))
+
+```
+
+Exemplo do conteúdo do arquivo **/usr/lib/python2.7/site-packages/neutron/db/migration/alembic_migrations/versions/newton/contract/a58344504775_datacom.py**
+
+```
+Revision ID: a58344504775
+Revises: 5c85685d616d
+Create Date: 2017-05-26 14:57:55.989990
+
+"""
+
+# revision identifiers, used by Alembic.
+revision = 'a58344504775'
+down_revision = '5c85685d616d'
+
+from alembic import op
+import sqlalchemy as sa
+
+
+
+def upgrade():
+    op.drop_table('datacomport')
+    op.drop_table('datacomnetwork')
+
+```
+
+Obs: o nome (id + datacom) e o caminho desses arquivos são informados na saída do comando neutron-db-manage.
+
+Após cada uma das edições, rodar o seguinte comando:
+
+```
+neutron-db-manage --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head
+```
+
+O último arquivo a ser modificado é neutron-server.service, para a chamada do driver funcionar.
+
+```
+sudo nano /usr/lib/systemd/system/neutron-server.service 
+```
+
+Na linha ExecStart, adicionar o seguinte:
+
+```
+--config-file /etc/neutron/plugins/ml2/ml2_conf_datacom.ini
+```
+
+Exemplo de como ficará após a edição:
+```
+ExecStart=/usr/bin/python /usr/bin/neutron-server  --config-file /usr/share/neutron/neutron-dist.conf --config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugin.ini  --config-file /etc/neutron/plugins/ml2/ml2_conf_datacom.ini --log-file /var/log/neutron/server.log
+```
+
+Atualizar o serviço que utiliza esse arquivo:
+
+```
+systemctl daemon-reload
+```
+
+Por fim, rodar novamente o comando packstack, indicando o novo ml2_mechanism_driver datacom no comando:
+
+```
+packstack --allinone --os-ceilometer-install=n --default-password=stack --os-neutron-ml2-mechanism-drivers=openvswitch,datacom
+```
+
+
+
+
 # Configuração da rede
 
 Nessa sessão será descrita a configuração da rede interna de comunicação entre as VMs. O acesso à internet não foi configurado nesse ambiente de teste.
-
-# Portando o driver para o ambiente
 
 
 
