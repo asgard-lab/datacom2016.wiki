@@ -6,4 +6,6 @@ O RDO Packstack foi utilizado para montar esse ambiente. Ele é um utilitário q
 
 Nesse ambiente de testes foram utilizados dois switches Datacom: um da família 4100 - 48p e outro da família 4000 - 24p.
 
+# Descrição do ambiente
+
 # Preparação do servidor CentOS
