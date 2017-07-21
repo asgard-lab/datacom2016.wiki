@@ -361,7 +361,25 @@ CONFIG_NEUTRON_OVS_BRIDGE_MAPPINGS=physnet1:br-eth1
 
 Nessa sessão será descrita a configuração da rede interna de comunicação entre as VMs. O acesso à internet não foi configurado nesse ambiente de teste.
 
-É necessário verificar se os arquivos de configuração **ml2_conf.ini** e **openvswitch_agent.ini** possuem os atributos corretos de uma rede vlan.
+É necessário verificar se os arquivos de configuração **ml2_conf.ini** (no nó controller) e **openvswitch_agent.ini** (no nó controller e no nó compute) possuem os atributos corretos de uma rede vlan. Esses arquivos se encontram no caminho **/etc/neutron/plugins/ml2**.
+
+No arquivo **ml2_conf.ini**, no nó controller, garantir que:
+```
+Na sessão ml2
+tenant_network_types =vlan
+type_drivers = vlan
+mechanism_drivers =openvswitch,datacom
+
+Na sessão ml2_type_vlan
+network_vlan_ranges =physnet1:1000:2000
+```
+No arquivo **openvswitch_agent.ini**, no nó controller e no nó compute, garantir que:
+
+```
+integration_bridge = br-int
+bridge_mappings = physnet1:br-eth1
+
+```
 
 
 
