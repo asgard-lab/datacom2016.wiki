@@ -430,11 +430,8 @@ No nó controller:
 
 ```
 ovs-vsctl add-br br-ex   
-
 ovs-vsctl add-br br-eth1 
-
 ovs-vsctl add-port br-ex em1;
-
 ovs-vsctl add-port br-eth1 em2; systemctl restart network
 ```
 
@@ -444,9 +441,6 @@ No nó compute2:
 ovs-vsctl add-br br-eth1
 ovs-vsctl add-port br-eth1 enp1s0f1; systemctl restart network
 ```
-
-
-
 
 # Apêndice
 ### Configuração do endereço da interface de gerenciamento do switch Datacom
