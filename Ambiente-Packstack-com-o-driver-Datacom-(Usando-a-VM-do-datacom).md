@@ -20,7 +20,7 @@ Editar um dos arquivos de interface (de preferência, uma interface que tenha sa
 No CentOS, os arquivos de interface se encontram dentro do diretório localizado no caminho **/etc/sysconfig/network-scripts/** e seguem o padrão de nome ifcfg-\<nome-da-interface\>.
 
 ```
-nano /etc/sysconfig/network-scripts/ifcfg-enp15s0
+nano /etc/sysconfig/network-scripts/ifcfg-enp13s0
 ```
 
 Conteúdo preenchido nesse arquivo:
