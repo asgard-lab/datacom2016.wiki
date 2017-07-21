@@ -5,3 +5,5 @@ O ambiente de testes do driver datacom foi montado em servidores Centos7. Um des
 O RDO Packstack foi utilizado para montar esse ambiente. Ele é um utilitário que utiliza módulos Puppet para instanciar várias partes do Openstack em múltiplos servidores por ssh. É possível realizar toda instanciação do Openstack em um único servidor também.
 
 Nesse ambiente de testes foram utilizados dois switches Datacom: um da família 4100 - 48p e outro da família 4000 - 24p.
+
+# Preparação do servidor CentOS
