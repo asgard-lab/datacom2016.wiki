@@ -95,6 +95,28 @@ Lançar a VM com as informações desejadas:
 ```
 nova boot --poll --flavor <nome_do_flavor> --image <nome_da_imagem> \
   --nic net-id=<id_da_rede> --availability-zone <nome_da_zona> \
-  --key-name <nome_da_chave>
+  --key-name <nome_da_chave> <nome_da_vm>
+
+Exemplo:
+
+nova boot --poll --flavor m1.nano --image cirros \
+  --nic net-id=9f3c49cd-7525-4d7a-aeb2-ab7b941c3b89 --availability-zone teste-0 \
+  --key-name demo test0
 ```
 
+Listar as vms do openstack para recuperar o endereço atribuído à elas:
+
+```
+openstack server list
+```
+
+Listar os namespaces de rede (o neutron cria um namespace para cada rede criada, para os routers que foram criados também):
+
+```
+ip netns
+```
+
+Saída exemplo:
+```
+
+```
