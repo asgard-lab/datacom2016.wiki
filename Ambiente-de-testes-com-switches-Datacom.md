@@ -15,7 +15,7 @@ O diagrama a seguir representa a configuração adotada:
 
 **Rede vlan tagged**: rede interna vlan (em cada nó) que passa pelos switches datacom, sem espaço IP, apenas conexão física.
 
-**Rede de Gerenciamento Datacom:** Uma das interfaces do nó controller é destinada à rede de gerenciamento dos switches. Essa rede interliga as interfaces de gerenciamento do switch datacom com a interface destinada a esse fim no controller. O endereço adotado nessa interface estática no nó controller foi 192.168.0.15. Os endereços dos swithces são 192.168.0.25 e 192.168.0.26.
+**Rede de Gerenciamento Datacom:** Uma das interfaces do nó controller é destinada à rede de gerenciamento dos switches. Essa rede interliga as interfaces de gerenciamento do switch datacom com a interface destinada a esse fim no controller. O endereço adotado nessa interface estática no nó controller foi 192.168.0.15. Os endereços dos switches são 192.168.0.25 e 192.168.0.26.
 
 # Preparação do servidor CentOS
 
