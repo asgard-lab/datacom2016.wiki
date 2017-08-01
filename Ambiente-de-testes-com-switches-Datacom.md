@@ -443,7 +443,14 @@ ovs-vsctl add-port br-eth1 enp1s0f1; systemctl restart network
 ```
 
 # Apêndice
-### Configuração do endereço da interface de gerenciamento do switch Datacom
+### Configuração do endereço da interface de gerenciamento do switch Datacom  
+
+```
+DM4000#configure
+DM4000(config)#interface mgmt-eth 
+DM4000(config-if-mgmt-eth)#ip address 192.168.0.26/24
+```
+
 ### Configuração do hostname da máquina
 
 É necessário garantir que o hostname da máquina seja o mesmo que está listado no arquivo de configuração ml2_conf_datacom.ini.
